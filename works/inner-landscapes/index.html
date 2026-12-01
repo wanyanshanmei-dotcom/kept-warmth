@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A neural painting system that uses music and images to make films about emotion.">
+  <meta name="theme-color" content="#101010">
+  <title>Inner Landscapes — Shanmei Wanyan</title>
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js" defer></script>
+
+</head>
+<body class="page-case case-inner-landscapes">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <a class="brand" href="../../index.html">Kept Warmth</a>
+  <nav aria-label="Main navigation">
+    <a href="../../purpose.html">Purpose</a>
+    <a href="../../works/index.html">Works</a>
+  </nav>
+</header>
+
+  <main id="main" class="shell case-layout case-layout--has-links">
+    <header class="case-header">
+      <h1>Inner Landscapes</h1>
+      <p class="project-summary">A neural painting system that uses music and images to make films about emotion.</p>
+    </header>
+    <nav class="case-links" aria-label="Inner Landscapes links">
+      <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Try Inner Landscape</a></li><li><a href="https://math-code-art.github.io/tutorials/random-walk-neural/">Math+Code+Art tutorial</a></li><li><a href="https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio">GitHub</a></li></ul>
+    </nav>
+    <article class="case-content">
+
+    <section class="original-gallery" id="example" aria-label="Films by emotion" data-film-gallery>
+      <div class="film-picker" role="tablist" aria-label="Choose a film" hidden>
+        <button type="button" role="tab" id="tab-calm" aria-controls="film-calm" aria-selected="false" tabindex="-1">Calm</button><button type="button" role="tab" id="tab-joy" aria-controls="film-joy" aria-selected="false" tabindex="-1">Joy</button><button type="button" role="tab" id="tab-anxiety" aria-controls="film-anxiety" aria-selected="false" tabindex="-1">Anxiety</button><button type="button" role="tab" id="tab-loneliness" aria-controls="film-loneliness" aria-selected="false" tabindex="-1">Loneliness</button><button type="button" role="tab" id="tab-hope" aria-controls="film-hope" aria-selected="false" tabindex="-1">Hope</button>
+      </div>
+      <div class="film-grid"><figure id="film-calm">
+        <figcaption>Calm</figcaption>
+        <video controls playsinline preload="none" aria-label="Play Calm" poster="../../assets/inner-museum-calm.webp" src="../../assets/inner-museum-calm-web.mp4"></video>
+      </figure><figure id="film-joy">
+        <figcaption>Joy</figcaption>
+        <video controls playsinline preload="none" aria-label="Play Joy" poster="../../assets/inner-museum-joy.webp" src="../../assets/inner-museum-joy-web.mp4"></video>
+      </figure><figure id="film-anxiety">
+        <figcaption>Anxiety</figcaption>
+        <video controls playsinline preload="none" aria-label="Play Anxiety" poster="../../assets/inner-museum-anxiety.webp" src="../../assets/inner-museum-anxiety-web.mp4"></video>
+      </figure><figure id="film-loneliness">
+        <figcaption>Loneliness</figcaption>
+        <video controls playsinline preload="none" aria-label="Play Loneliness" poster="../../assets/inner-museum-loneliness.webp" src="../../assets/inner-museum-loneliness-web.mp4"></video>
+      </figure><figure id="film-hope">
+        <figcaption>Hope</figcaption>
+        <video controls playsinline preload="none" aria-label="Play Hope" poster="../../assets/inner-museum-hope.webp" src="../../assets/inner-museum-hope-web.mp4"></video>
+      </figure></div>
+      <p class="try-link"><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Do you want to try it by yourself?</a></p>
+    </section>
+
+      <section class="case-section" id="purpose"><h2>How it began</h2><p>Inner Landscapes began as a way to learn how a neural network works by making it paint. The experiment starts with a painting and a song. If a brush returns to the same spot after the music changes, what color should it leave? The network’s answer becomes a mark on the canvas.</p><p>The brush could leave a few soft marks during a quiet passage, then bunch up and turn sharply when the music grew tense. The five films explore how those changes in movement and color can express a feeling.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p><a href="https://kayoyin.github.io/blog/post/neuromv/">NeuroMV</a> by Kevin Chen, Maya Shen, Kayo Yin, and Kenneth Zheng queries a neural network at individual image positions to generate each frame. Inner Landscapes adapts that idea to color strokes on an accumulating canvas. Earlier marks remain visible, carrying traces of past moments in the music.</p></section>
+      <section class="case-section" id="method">
+    <h2>Method</h2>
+
+    <div class="workflow">
+      <h3>Workflow</h3>
+      <ol class="bare"><li>Image and music</li><li>Predict colors</li><li>Build brushstrokes</li><li>Finish the film</li></ol>
+    </div>
+    <ol class="method-list"><li>
+      <h3>Learn a color rule from the image and music</h3>
+      <p>A Mel spectrogram turns each moment of the soundtrack into a set of numbers describing how much energy is in different frequency bands. The network uses a position in the image and the sound features for that moment as inputs. It predicts one color, expressed as red, green, and blue values. During training it compares that prediction with the color at the corresponding spot in the reference and adjusts when the colors differ.</p><p>The sound gives the network a way to respond as the music changes. The position is encoded at several scales so the network can learn broad shapes and smaller details. Training puts extra weight on edges to keep recognizable forms as the brushwork becomes more abstract.</p>
+      <figure><img class="evidence-image" src="../../assets/inner-method-color-clean.webp" alt="An image position and the current music enter a neural network. Its predicted RGB color is compared with the target color from the image." loading="lazy" decoding="async"></figure>
+    </li><li>
+      <h3>Let the image breathe with the music</h3>
+      <p>The same painting is prepared at three scales, from wide to middle to close. A smoothed measure of energy in the music determines which scale guides a stretch of drawing, with a short hold so the view has time to settle. As the music changes, new marks can bring out a close detail or pull attention back to the whole scene. This creates the feeling of zooming in and out as the music breathes.</p>
+      <figure><img class="evidence-image" src="../../assets/inner-method-scales-clean.webp" alt="Wide, middle, and closer crops of the same coastal painting." loading="lazy" decoding="async"></figure>
+    </li><li>
+      <h3>Draw with wandering brushes</h3>
+      <p>Each virtual brush follows a random walk. It takes a step, turns by a random amount, and takes another step. It uses the color learned by the network to paint each short line. The sound also controls how far the brush travels, how much it turns, and how wide or translucent the mark is. New marks build on one canvas, so a bright passage can still be visible as the music settles.</p>
+      <figure><img class="evidence-image" src="../../assets/inner-method-walk-clean.webp" alt="The brush turns, moves forward, asks the network for a color, and paints a stroke." loading="lazy" decoding="async"></figure>
+    </li><li>
+      <h3>Tune the movement and palette for each emotion</h3>
+      <p>Each film has its own settings for stroke length, turning, width, and opacity. Calm uses gentler turns and a cooler tint. Anxiety uses sharper turns and narrower, warmer marks. These choices let music with a different character produce a different kind of movement, from a quiet drift to a restless trail.</p><p>Color filters shape the palette at more than one stage. The reference images receive saturation and contrast adjustments before training. For Loneliness, the completed frames are color-matched toward the original painting to retain its muted sea palette. The accumulating frames are then combined with the selected soundtrack to make the film.</p>
+
+    </li></ol>
+  </section>
+      <section class="case-section" id="teaching">
+    <h2>Teaching</h2>
+    <p>The teaching materials were developed through Math+Code+Art at the <a href="https://www.math.ucla.edu/aivc/">UCLA Artificial Intelligence &amp; Visual Computing Lab</a>. The <a href="https://math-code-art.github.io/book/inner-landscapes/">Inner Landscapes chapter</a> brings together the visualizer and random-walk painter. With the open <a href="https://github.com/math-code-art/tutorials">teaching notebooks</a>, readers can follow the <a href="https://math-code-art.github.io/tutorials/neural-music-visualizer/">Neural Music Visualizer</a> and random-walk tutorials, change an image or a sound feature, and see what changes on the canvas.</p>
+  </section>
+  <section class="case-section" id="try-studio">
+    <h2>Try Inner Landscapes Studio</h2>
+    <p>Play The Pond Keeps Time, a finished film based on Childe Hassam’s <a href="https://www.artic.edu/artworks/105462">The Little Pond, Appledore</a> (1890), set to <a href="https://pixabay.com/music/bossa-nova-jazz-cafe-music-61sec-505062/">Jazz Cafe Music_61Sec</a> by prettyjohn1. To make a film of your own, bring an artwork, choose up to 30 seconds from a piece of music, and adjust the brushes.</p>
+    <figure><img class="evidence-image" src="../../assets/inner-studio-appledore.webp?v=pond-film" alt="A frame from The Pond Keeps Time, based on The Little Pond, Appledore." loading="lazy" decoding="async"></figure>
+    <p class="try-link"><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Open the Studio</a></p>
+  </section>
+      <section class="case-section" id="outcomes">
+    <h2>Presentations</h2>
+    <article class="presentation">
+      <h3><a href="https://sigcsevirtual2026.acm.org/details/sigcse-virtual-2026-special-sessions/2/Math-Code-Art-An-Initiative-for-Learning-Mathematics-and-Computation-Through-Creativ">ACM SIGCSE Virtual 2026</a></h3>
+      <p>Presented Inner Landscapes as a student speaker in the Math+Code+Art special session.</p>
+    </article><article class="presentation">
+      <h3><a href="https://datax.ucla.edu/news-events/events/program-computing-pic-spotlight-seminar">UCLA Program in Computing Spotlight Seminar</a></h3>
+      <p>Demonstrated an early music-driven neural visualizer to UCLA undergraduates.</p>
+    </article>
+  </section>
+      <section class="case-section" id="resources">
+      <h2>Credits</h2>
+      <ul class="bare credit-list"><li>Advised by Jiayin Lu and Wanxi Yang.</li><li>Worked with Hanyin Coco Zhang.</li></ul>
+      <p>The five films use paintings from the <a href="https://www.artic.edu/open-access/open-access-images">Art Institute of Chicago’s Open Access collection</a> and music from <a href="https://pixabay.com/service/license-summary/">Pixabay</a>.</p>
+      <details class="resource-detail"><summary>Painting credits</summary><ul class="bare source-list"><li><a href="https://www.artic.edu/artworks/14620">Cliff Walk at Pourville</a><span>Claude Monet, 1882 · Calm</span></li><li><a href="https://www.artic.edu/artworks/4783">Poppy Field (Giverny)</a><span>Claude Monet, 1890–91 · Joy</span></li><li><a href="https://www.artic.edu/artworks/68792">A Marine</a><span>George Inness, c. 1874–75 · Anxiety</span></li><li><a href="https://www.artic.edu/artworks/84088">Violet and Silver—The Deep Sea</a><span>James McNeill Whistler, 1893 · Loneliness</span></li><li><a href="https://www.artic.edu/artworks/109228">Near Newport</a><span>John Frederick Kensett, 1869 · Hope</span></li></ul></details>
+      <details class="resource-detail"><summary>Music credits</summary><ul class="bare source-list"><li><a href="https://pixabay.com/music/modern-classical-abstract-piano-392339/">Abstract Piano</a><span>Silentvoice · Calm</span></li><li><a href="https://pixabay.com/music/folk-happy-funky-polka-folk-230649/">Happy Funky Polka Folk</a><span>MonolithAudio · Joy</span></li><li><a href="https://pixabay.com/music/modern-classical-intense-orchestral-piece-anxiety-and-suspense-383824/">Intense Orchestral Piece Anxiety and Suspense</a><span>u_lz2hatwzm5 · Anxiety</span></li><li><a href="https://pixabay.com/music/folk-acoustic-folk-melancholy-sunset-short-version-299218/">Acoustic Folk Melancholy - Sunset (Short Version)</a><span>BreakzStudios · Loneliness</span></li><li><a href="https://pixabay.com/music/celtic-documentary-discovery-wide-horizon-573939/">Documentary Discovery Wide Horizon</a><span>alex-morgan · Hope</span></li></ul></details>
+    </section>
+      <nav class="project-next" aria-label="More projects"><a href="../index.html">All works</a><a href="../albert-flower/index.html">Albert Flower</a></nav>
+    </article>
+  </main>
+<footer class="site-footer shell"><span>Shanmei Wanyan · Kept Warmth</span></footer>
+</body>
+</html>
