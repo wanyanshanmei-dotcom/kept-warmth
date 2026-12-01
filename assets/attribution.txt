@@ -1,0 +1,35 @@
+Kept Warmth portfolio — exhibit media
+
+Albert Flower
+Shanmei Wanyan supplied the documentation of the installation and handwritten invitation. The cover uses a retouched cutout of the installation, marks have been removed from the invitation image, and the window photograph is cropped. The source photographs are archived separately.
+
+The Warmth We Keep
+The portfolio and the public exhibit draw the same 3,600-point portrait of the artist’s dog. Both begin with 1,080 points lit and reveal points from left to right. Points at exactly the same horizontal coordinate light from top to bottom.
+The workspace screenshot uses example memories. The comparison uses two outputs of the same 640 × 354 dog photograph at 7,811 points each. StippleGen 2.31 ran for 10 refinement passes. The browser studio uses subject weighting. Each panel keeps its original palette and dot sizes.
+https://wanyanshanmei-dotcom.github.io/light-the-warmth/
+
+A Walk Across Time
+The timeline images and duet film show the current exhibit’s fictional personal example alongside Su Shi. The film follows their shared ages 10–30. The rest and accent audio excerpts render two versions of the same fictional event using the project’s score.
+Salamander Grand Piano recordings by Alexander Holm, Creative Commons Attribution 3.0. Recordings distributed via the Tone.js audio library, pitch-shifted, filtered and mixed in these excerpts.
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/Tonejs/audio/tree/master/salamander
+https://wanyanshanmei-dotcom.github.io/a-walk-across-time/
+
+Inner Landscapes Studio
+The Studio plays The Pond Keeps Time, based on Childe Hassam’s The Little Pond, Appledore (1890), a public-domain painting from the Art Institute of Chicago. Music is Jazz Cafe Music_61Sec by prettyjohn1 (Pixabay). The portfolio uses the same poster as the public Studio.
+https://www.artic.edu/artworks/105462
+https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/
+
+Inner Landscapes original films
+Five works come from the submission archive prepared for Oceanside Museum of Art. Calm, Joy and Anxiety also appear in the SIGCSE slides. Each film is a web encode of the full original with its soundtrack. The homepage background is a silent excerpt of The Sea After Everyone Leaves (Loneliness).
+Calm — Where the Cliffs Breathe: Monet, Cliff Walk at Pourville; Silentvoice, Abstract Piano.
+Joy — The Field Learns to Dance: Monet, Poppy Field (Giverny); MonolithAudio, Happy Funky Polka Folk.
+Anxiety — When the Horizon Catches Fire: Inness, A Marine; u_lz2hatwzm5, Intense Orchestral Piece Anxiety and Suspense.
+Loneliness — The Sea After Everyone Leaves: Whistler, Violet and Silver—The Deep Sea; BreakzStudios, Acoustic Folk Melancholy – Sunset (Short Version).
+Hope — Toward the Open Horizon: Kensett, Near Newport; alex-morgan, Documentary Discovery Wide Horizon.
+Art Institute of Chicago open-access artwork and the individual Pixabay track URLs are linked in the case study.
+https://pixabay.com/service/license-summary/
+
+Archived media
+The earlier Inner Landscapes Studio comparison clips and stills used Albert Bierstadt’s Among the Sierra Nevada, California (1868), a public-domain painting from the Smithsonian American Art Museum, with synthesized example audio. Other earlier portfolio stills and demonstrations remain in the assets directory for existing media links.
+https://americanart.si.edu/artwork/among-sierra-nevada-california-2059
