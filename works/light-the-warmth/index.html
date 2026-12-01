@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn photos into dot portraits. Add a memory to light a dot.">
+  <meta name="theme-color" content="#0b0f0b">
+  <title>The Warmth We Keep — Shanmei Wanyan</title>
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=exact-x">
+  <script src="../../site.js?v=exact-x" defer></script>
+
+</head>
+<body class="page-case case-light-the-warmth">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <a class="brand" href="../../index.html">Kept Warmth</a>
+  <nav aria-label="Main navigation">
+    <a href="../../purpose.html">Purpose</a>
+    <a href="../../works/index.html">Works</a>
+  </nav>
+</header>
+
+  <main id="main" class="shell case-layout case-layout--has-links">
+    <header class="case-header">
+      <h1>The Warmth We Keep</h1>
+      <p class="project-summary">Turn photos into dot portraits. Add a memory to light a dot.</p>
+    </header>
+    <nav class="case-links" aria-label="The Warmth We Keep links">
+      <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/light-the-warmth/studio.html">Try The Warmth We Keep</a></li></ul>
+    </nav>
+    <article class="case-content">
+      <figure class="project-cover project-cover--warmth" id="example">
+    <div class="warmth-portrait" id="warmth-portrait">
+      <img class="warmth-poster" src="../../assets/warmth-exact-preview.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="883" decoding="async" fetchpriority="high">
+      <canvas class="warmth-canvas" width="1600" height="883" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json" hidden></canvas>
+    </div>
+    <figcaption class="warmth-portrait-caption">
+      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="3600" step="1" value="1080"
+        aria-label="Light the photograph from left to right"
+        aria-controls="warmth-portrait" aria-valuetext="1,080 memories lit" hidden>
+      <output class="warmth-count" for="warmth-slider" aria-live="off">1,080 memories lit</output>
+    </figcaption>
+  </figure>
+      <section class="case-section project-guide" id="how-to">
+    <h2>How to try it</h2>
+    <p>Move the slider to see the dog portrait light up from left to right. In the studio, choosing a photograph brings up its original, its portrait, and its memories together.</p>
+    <ol><li>Open the studio and select Add a photo.</li><li>Choose a photograph, then select Add a memory. Write a note, attach a photo, or do both, then select Light the next dot.</li><li>Choose another photograph to see its portrait and memories. Select an existing light to find its entry.</li></ol>
+    <figure><img class="evidence-image" src="../../assets/warmth-guide-workspace.webp" alt="Original photographs at left, a dot portrait of the selected dog photo in the middle, and its memories at right." loading="lazy" decoding="async"><figcaption>The original photograph, its portrait, and two example memories in the studio.</figcaption></figure>
+  </section>
+      <section class="case-section" id="purpose"><h2>How it began</h2><p>One difficult moment with someone close can crowd out all the small ways they’ve cared for you. A photo of my family dog had a way of bringing those memories back. The portrait gives them somewhere to stay, one dot at a time.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p>In Adrian Secord’s weighted Voronoi stippling, each dot moves toward the weighted center of the pixels closest to it. StippleGen uses this approach to distribute dots and varies their size. The comparison below shows how giving more dots to the subject changes what stands out.</p><div class="stipple-comparison">
+    <div class="evidence-grid">
+      <figure><img class="evidence-image" src="../../assets/dog-stipplegen.webp" alt="A gray stippled rendering of the dog and background using StippleGen." loading="lazy" decoding="async"><figcaption>StippleGen 2.31</figcaption></figure>
+      <figure><img class="evidence-image" src="../../assets/dog-warmth-benchmark.webp" alt="A stippled rendering of the same dog with fewer background marks." loading="lazy" decoding="async"><figcaption>The Warmth We Keep · browser studio</figcaption></figure>
+    </div>
+    <p>Both renderings use the same 640 × 354 pixel crop and 7,811 dots. StippleGen ran for 10 refinement passes. The studio places more dots in the foreground, so less of the surrounding scene appears. Dot size, color, and refinement settings vary between the tools.</p>
+  </div></section><section class="case-section" id="method">
+    <h2>Method</h2>
+    <p>For the 3,600-dot portrait above, Apple Vision isolated the dog from the background. VoroPlex then ran 12 rounds of weighted Voronoi refinement to place the dots. The browser studio draws a new portrait in three steps.</p>
+
+    <ol class="method-list"><li>
+      <h3>Read the photo as a map of detail</h3>
+      <p>The browser works with an image up to 640 pixels wide or tall. It builds a density map, giving shadows and edges more weight. With subject focus active, the foreground gets a bigger share of the dots. For detected human faces, YuNet also adds weight near the eyes, nose, and mouth.</p>
+
+    </li><li>
+      <h3>Give each dot a patch of the picture</h3>
+      <p>The sampler places more dots where the density is higher and leaves some space between neighbors. A Voronoi region is the part of the picture closest to one dot. Moving each dot toward the weighted center of its region over four passes helps the marks follow the picture’s details.</p>
+
+    </li><li>
+      <h3>Keep each memory in its place</h3>
+      <p>Each memory lights the next available dot from left to right. Dots with exactly the same horizontal coordinate light from top to bottom. Each photograph and its entries stay together in the browser using IndexedDB. Reprocessing the portrait keeps existing memories in place.</p>
+
+    </li></ol>
+  </section>
+
+
+
+      <section class="case-section" id="resources">
+    <h2>References and resources</h2>
+    <div id="references"><ul class="bare source-list"><li><a href="https://www.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Secord.pdf">Weighted Voronoi Stippling</a><span>Adrian Secord’s algorithmic precedent.</span></li><li><a href="https://wiki.evilmadscientist.com/StippleGen">StippleGen</a><span>Evil Mad Scientist Laboratories’ open-source implementation and visual controls.</span></li><li><a href="https://arxiv.org/abs/2611.33829">VoroPlex</a><span>Collaborative Voronoi toolkit used on the exhibit portrait. Shanmei Wanyan is a coauthor.</span></li><li><a href="https://github.com/d3/d3-delaunay">d3-delaunay</a><span>Delaunay and Voronoi geometry in the upload studio.</span></li><li><a href="https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md">Model and runtime credits</a><span>PPHumanSeg, U²-Netp, YuNet and ONNX Runtime Web.</span></li></ul></div>
+  </section>
+      <nav class="project-next" aria-label="More projects"><a href="../index.html">All works</a><a href="../a-walk-across-time/index.html">A Walk Across Time</a></nav>
+    </article>
+  </main>
+<footer class="site-footer shell"><span>Shanmei Wanyan · Kept Warmth</span></footer>
+</body>
+</html>
