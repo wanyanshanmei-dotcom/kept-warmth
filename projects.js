@@ -59,7 +59,7 @@ export const projects = [
       {
         id: 'method',
         body: [
-          'For the 3,600-dot portrait above, Apple Vision isolated the dog from the background. VoroPlex then ran 12 rounds of weighted Voronoi refinement to place the dots. The browser studio draws a new portrait in three steps.',
+          'For the 3,600-dot portrait above, Apple Vision isolated the dog from the background. VoroPlex then ran 12 rounds of weighted Voronoi refinement to place the dots. The browser studio uses Python to generate new dot portraits. Photos stay on the device.',
         ],
       },
     ],
