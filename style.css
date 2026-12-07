@@ -239,6 +239,7 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 .works-index li { border-bottom: 1px solid var(--line); }
 .work-index-link { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1fr); align-items: center; gap: clamp(21px,5vw,82px); padding-block: clamp(15px,2.4vw,34px); text-decoration: none; }
 .work-index-link img { aspect-ratio: 1.76; object-fit: cover; background: #202020; }
+#work-light-the-warmth img { object-fit: contain; background: #f4ecdf; }
 .work-index-link h2 { font: 400 clamp(1.9rem,4vw,4rem)/1.03 var(--display); }
 .work-index-link p { max-width: 50ch; margin-top: .55rem; color: var(--muted); }
 .work-index-link:is(:hover, :focus-visible) h2 { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -276,6 +277,7 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 .page-case .audio-example { background: #292929; color: var(--ink); }
 .project-cover { margin-block: clamp(18px,3vw,35px) clamp(26px,4vw,54px); }
 .project-cover img { object-fit: contain; width: 100%; max-height: none; background: transparent; }
+.project-cover--warmth { width: min(100%, 35rem); margin-inline: auto; }
 .warmth-portrait { position: relative; }
 .warmth-portrait :is(img, canvas) { display: block; width: 100%; height: auto; }
 .warmth-portrait [hidden] { display: none; }

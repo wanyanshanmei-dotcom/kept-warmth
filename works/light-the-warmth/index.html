@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=visitor-layout">
-  <script src="../../site.js?v=visitor-layout" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=front-dog">
+  <script src="../../site.js?v=front-dog" defer></script>
 
 </head>
 <body class="page-case case-light-the-warmth">
@@ -35,14 +35,14 @@
     <article class="case-content">
       <figure class="project-cover project-cover--warmth" id="example">
     <div class="warmth-portrait" id="warmth-portrait">
-      <img class="warmth-poster" src="../../assets/warmth-studio-preview.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="885" decoding="async" fetchpriority="high">
-      <canvas class="warmth-canvas" width="1600" height="885" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json?v=visitor-layout" hidden></canvas>
+      <img class="warmth-poster" src="../../assets/warmth-front-dog.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="1600" decoding="async" fetchpriority="high">
+      <canvas class="warmth-canvas" width="1600" height="1600" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json?v=front-dog" hidden></canvas>
     </div>
     <figcaption class="warmth-portrait-caption">
-      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="7850" step="1" value="2355"
+      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="6833" step="1" value="2050"
         aria-label="Light the photograph from left to right"
-        aria-controls="warmth-portrait" aria-valuetext="2,355 memories lit" hidden>
-      <output class="warmth-count" for="warmth-slider" aria-live="off">2,355 memories lit</output>
+        aria-controls="warmth-portrait" aria-valuetext="2,050 memories lit" hidden>
+      <output class="warmth-count" for="warmth-slider" aria-live="off">2,050 memories lit</output>
     </figcaption>
   </figure>
       <section class="case-section project-guide" id="how-to">
@@ -56,7 +56,7 @@
       <figure><img class="evidence-image" src="../../assets/dog-stipplegen.webp" alt="A gray stippled rendering of the dog and background using StippleGen." loading="lazy" decoding="async"><figcaption>StippleGen 2.31</figcaption></figure>
       <figure><img class="evidence-image" src="../../assets/dog-warmth-benchmark.webp" alt="A stippled rendering of the same dog with fewer background marks." loading="lazy" decoding="async"><figcaption>The Warmth We Keep · earlier browser study</figcaption></figure>
     </div>
-    <p>In this earlier comparison, both renderings use the same 640 × 354 pixel crop and 7,811 dots. StippleGen ran for 10 refinement passes. With foreground weighting, the studio places more dots on the dog. Dot size, color, and refinement settings vary between the tools.</p>
+    <p>In this earlier comparison, both renderings use the same 640 × 354 pixel crop of a side-profile photograph and 7,811 dots. StippleGen ran for 10 refinement passes. With foreground weighting, the studio places more dots on the dog. Dot size, color, and refinement settings vary between the tools.</p>
   </div></section><section class="case-section" id="method">
     <h2>Method</h2>
     <p>I made this portrait of my family dog with the same browser studio you can use for your own photos. This page loads the saved dot layout so you can start lighting it right away. Your own photos stay on your device.</p>

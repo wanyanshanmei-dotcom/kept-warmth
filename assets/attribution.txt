@@ -4,8 +4,8 @@ Albert Flower
 Shanmei Wanyan supplied the documentation of the installation and handwritten invitation. The cover uses a retouched cutout of the installation, marks have been removed from the invitation image, and the window photograph is cropped. The source photographs are archived separately.
 
 The Warmth We Keep
-The family dog portrait comes from the artist’s photograph and was generated with the same browser workflow available to visitors. Python runs in Pyodide and uses d3-delaunay to query nearest dots over four weighted Voronoi passes. The saved layout has 7,850 visible dots. The preview begins with 2,355 dots lit and reveals points from left to right. Points at exactly the same horizontal coordinate light from top to bottom.
-The workspace screenshot uses example memories. The earlier comparison uses two outputs of the same 640 × 354 dog photograph at 7,811 points each. StippleGen 2.31 ran for 10 refinement passes. The browser studio uses subject weighting. Each panel keeps its original palette and dot sizes.
+The family dog portrait comes from the artist’s photograph and was generated with the same browser workflow available to visitors. Python runs in Pyodide and uses d3-delaunay to query nearest dots over four weighted Voronoi passes. The saved layout has 6,833 visible dots. The preview begins with 2,050 dots lit and reveals points from left to right. Points at exactly the same horizontal coordinate light from top to bottom.
+The workspace screenshot uses example memories. The earlier comparison uses two outputs of the same 640 × 354 side-profile dog photograph at 7,811 points each. StippleGen 2.31 ran for 10 refinement passes. The browser studio uses subject weighting. Each panel keeps its original palette and dot sizes.
 https://wanyanshanmei-dotcom.github.io/light-the-warmth/
 
 A Walk Across Time
