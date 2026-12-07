@@ -59,13 +59,13 @@ export const projects = [
       {
         id: 'method',
         body: [
-          'For the 3,600-dot portrait above, Apple Vision isolated the dog from the background. VoroPlex then ran 12 rounds of weighted Voronoi refinement to place the dots. The browser studio uses Python to generate new dot portraits. Photos stay on the device.',
+          'I made this portrait of my family dog with the same browser studio you can use for your own photos. This page loads the saved dot layout so you can start lighting it right away. Your own photos stay on your device.',
         ],
       },
     ],
     methodSteps: [
-      {title: 'Read the photo as a map of detail', body: 'The browser works with an image up to 640 pixels wide or tall. It builds a density map, giving shadows and edges more weight. With subject focus active, the foreground gets a bigger share of the dots. For detected human faces, YuNet also adds weight near the eyes, nose, and mouth.'},
-      {title: 'Give each dot a patch of the picture', body: 'The sampler places more dots where the density is higher and leaves some space between neighbors. A Voronoi region is the part of the picture closest to one dot. Moving each dot toward the weighted center of its region over four passes helps the marks follow the picture’s details.'},
+      {title: 'Read the photo as a map of detail', body: 'The browser works with an image up to 960 pixels wide or tall. The studio gives more weight to shadows, local contrast, and features such as eyes when they are detected. Subject focus is on by default, so the foreground gets a bigger share of the dots.'},
+      {title: 'Give each dot a patch of the picture', body: 'The Python sampler, running through Pyodide, places more dots where the density is higher and leaves some space between neighbors. d3-delaunay finds the closest dot for each sampled pixel. The sampler moves each dot toward the weighted center of its region over four passes, following Adrian Secord’s weighted Voronoi approach.'},
       {title: 'Keep each memory in its place', body: 'Each memory lights the next available dot from left to right. Dots with exactly the same horizontal coordinate light from top to bottom. Each photograph and its entries stay together in the browser using IndexedDB. Reprocessing the portrait keeps existing memories in place.'},
     ],
     references: [
@@ -73,9 +73,9 @@ export const projects = [
       {label: 'StippleGen', href: 'https://wiki.evilmadscientist.com/StippleGen', note: 'Evil Mad Scientist Laboratories’ open-source implementation and visual controls.'},
     ],
     sources: [
-      {label: 'VoroPlex', href: 'https://arxiv.org/abs/2611.33829', note: 'Collaborative Voronoi toolkit used on the exhibit portrait. Shanmei Wanyan is a coauthor.'},
-      {label: 'd3-delaunay', href: 'https://github.com/d3/d3-delaunay', note: 'Delaunay and Voronoi geometry in the upload studio.'},
-      {label: 'Model and runtime credits', href: 'https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md', note: 'PPHumanSeg, U²-Netp, YuNet and ONNX Runtime Web.'},
+      {label: 'd3-delaunay', href: 'https://github.com/d3/d3-delaunay', note: 'Nearest-dot queries for the weighted Voronoi sampler.'},
+      {label: 'Pyodide', href: 'https://pyodide.org/', note: 'Runs the Python sampler in the browser.'},
+      {label: 'Model and runtime credits', href: 'https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md', note: 'Foreground and facial landmark models and their browser runtimes.'},
     ],
   },
   {

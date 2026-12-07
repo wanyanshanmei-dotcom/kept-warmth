@@ -96,7 +96,7 @@ const warmthCanvas = document.querySelector('.warmth-canvas');
 if (warmthCanvas) {
   const slider = document.querySelector('.warmth-slider');
   const output = document.querySelector('.warmth-count');
-  import('./assets/warmth/lighting.js?v=exact-x').then(({ mountLightingPreview }) =>
+  import('./assets/warmth/lighting.js?v=visitor-layout').then(({ mountLightingPreview }) =>
     mountLightingPreview({ canvas: warmthCanvas, slider, output, source: new URL(warmthCanvas.dataset.source, document.baseURI) }),
   ).then(() => {
     document.querySelector('.warmth-poster').hidden = true;

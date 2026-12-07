@@ -1,4 +1,4 @@
-import { createArtworkPreview, loadExample } from './artwork.js?v=diary';
+import { createArtworkPreview, loadExample } from './artwork.js?v=visitor-layout';
 
 export function orderLightingPoints(artwork) {
   const { points } = artwork;

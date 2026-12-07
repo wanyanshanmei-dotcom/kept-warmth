@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=exact-x">
-  <script src="../../site.js?v=exact-x" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=visitor-layout">
+  <script src="../../site.js?v=visitor-layout" defer></script>
 
 </head>
 <body class="page-case case-light-the-warmth">
@@ -35,14 +35,14 @@
     <article class="case-content">
       <figure class="project-cover project-cover--warmth" id="example">
     <div class="warmth-portrait" id="warmth-portrait">
-      <img class="warmth-poster" src="../../assets/warmth-exact-preview.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="883" decoding="async" fetchpriority="high">
-      <canvas class="warmth-canvas" width="1600" height="883" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json" hidden></canvas>
+      <img class="warmth-poster" src="../../assets/warmth-studio-preview.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="885" decoding="async" fetchpriority="high">
+      <canvas class="warmth-canvas" width="1600" height="885" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json?v=visitor-layout" hidden></canvas>
     </div>
     <figcaption class="warmth-portrait-caption">
-      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="3600" step="1" value="1080"
+      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="7850" step="1" value="2355"
         aria-label="Light the photograph from left to right"
-        aria-controls="warmth-portrait" aria-valuetext="1,080 memories lit" hidden>
-      <output class="warmth-count" for="warmth-slider" aria-live="off">1,080 memories lit</output>
+        aria-controls="warmth-portrait" aria-valuetext="2,355 memories lit" hidden>
+      <output class="warmth-count" for="warmth-slider" aria-live="off">2,355 memories lit</output>
     </figcaption>
   </figure>
       <section class="case-section project-guide" id="how-to">
@@ -54,20 +54,20 @@
       <section class="case-section" id="purpose"><h2>How it began</h2><p>One difficult moment with someone close can crowd out all the small ways they’ve cared for you. A photo of my family dog had a way of bringing those memories back. The portrait gives them somewhere to stay, one dot at a time.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p>In Adrian Secord’s weighted Voronoi stippling, each dot moves toward the weighted center of the pixels closest to it. StippleGen uses this approach to distribute dots and varies their size. The comparison below shows how giving more dots to the subject changes what stands out.</p><div class="stipple-comparison">
     <div class="evidence-grid">
       <figure><img class="evidence-image" src="../../assets/dog-stipplegen.webp" alt="A gray stippled rendering of the dog and background using StippleGen." loading="lazy" decoding="async"><figcaption>StippleGen 2.31</figcaption></figure>
-      <figure><img class="evidence-image" src="../../assets/dog-warmth-benchmark.webp" alt="A stippled rendering of the same dog with fewer background marks." loading="lazy" decoding="async"><figcaption>The Warmth We Keep · browser studio</figcaption></figure>
+      <figure><img class="evidence-image" src="../../assets/dog-warmth-benchmark.webp" alt="A stippled rendering of the same dog with fewer background marks." loading="lazy" decoding="async"><figcaption>The Warmth We Keep · earlier browser study</figcaption></figure>
     </div>
-    <p>Both renderings use the same 640 × 354 pixel crop and 7,811 dots. StippleGen ran for 10 refinement passes. The studio places more dots in the foreground, so less of the surrounding scene appears. Dot size, color, and refinement settings vary between the tools.</p>
+    <p>In this earlier comparison, both renderings use the same 640 × 354 pixel crop and 7,811 dots. StippleGen ran for 10 refinement passes. With foreground weighting, the studio places more dots on the dog. Dot size, color, and refinement settings vary between the tools.</p>
   </div></section><section class="case-section" id="method">
     <h2>Method</h2>
-    <p>For the 3,600-dot portrait above, Apple Vision isolated the dog from the background. VoroPlex then ran 12 rounds of weighted Voronoi refinement to place the dots. The browser studio uses Python to generate new dot portraits. Photos stay on the device.</p>
+    <p>I made this portrait of my family dog with the same browser studio you can use for your own photos. This page loads the saved dot layout so you can start lighting it right away. Your own photos stay on your device.</p>
 
     <ol class="method-list"><li>
       <h3>Read the photo as a map of detail</h3>
-      <p>The browser works with an image up to 640 pixels wide or tall. It builds a density map, giving shadows and edges more weight. With subject focus active, the foreground gets a bigger share of the dots. For detected human faces, YuNet also adds weight near the eyes, nose, and mouth.</p>
+      <p>The browser works with an image up to 960 pixels wide or tall. The studio gives more weight to shadows, local contrast, and features such as eyes when they are detected. Subject focus is on by default, so the foreground gets a bigger share of the dots.</p>
 
     </li><li>
       <h3>Give each dot a patch of the picture</h3>
-      <p>The sampler places more dots where the density is higher and leaves some space between neighbors. A Voronoi region is the part of the picture closest to one dot. Moving each dot toward the weighted center of its region over four passes helps the marks follow the picture’s details.</p>
+      <p>The Python sampler, running through Pyodide, places more dots where the density is higher and leaves some space between neighbors. d3-delaunay finds the closest dot for each sampled pixel. The sampler moves each dot toward the weighted center of its region over four passes, following Adrian Secord’s weighted Voronoi approach.</p>
 
     </li><li>
       <h3>Keep each memory in its place</h3>
@@ -80,7 +80,7 @@
 
       <section class="case-section" id="resources">
     <h2>References and resources</h2>
-    <div id="references"><ul class="bare source-list"><li><a href="https://www.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Secord.pdf">Weighted Voronoi Stippling</a><span>Adrian Secord’s algorithmic precedent.</span></li><li><a href="https://wiki.evilmadscientist.com/StippleGen">StippleGen</a><span>Evil Mad Scientist Laboratories’ open-source implementation and visual controls.</span></li><li><a href="https://arxiv.org/abs/2611.33829">VoroPlex</a><span>Collaborative Voronoi toolkit used on the exhibit portrait. Shanmei Wanyan is a coauthor.</span></li><li><a href="https://github.com/d3/d3-delaunay">d3-delaunay</a><span>Delaunay and Voronoi geometry in the upload studio.</span></li><li><a href="https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md">Model and runtime credits</a><span>PPHumanSeg, U²-Netp, YuNet and ONNX Runtime Web.</span></li></ul></div>
+    <div id="references"><ul class="bare source-list"><li><a href="https://www.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Secord.pdf">Weighted Voronoi Stippling</a><span>Adrian Secord’s algorithmic precedent.</span></li><li><a href="https://wiki.evilmadscientist.com/StippleGen">StippleGen</a><span>Evil Mad Scientist Laboratories’ open-source implementation and visual controls.</span></li><li><a href="https://github.com/d3/d3-delaunay">d3-delaunay</a><span>Nearest-dot queries for the weighted Voronoi sampler.</span></li><li><a href="https://pyodide.org/">Pyodide</a><span>Runs the Python sampler in the browser.</span></li><li><a href="https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md">Model and runtime credits</a><span>Foreground and facial landmark models and their browser runtimes.</span></li></ul></div>
   </section>
       <nav class="project-next" aria-label="More projects"><a href="../index.html">All works</a><a href="../a-walk-across-time/index.html">A Walk Across Time</a></nav>
     </article>

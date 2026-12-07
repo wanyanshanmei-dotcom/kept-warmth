@@ -277,7 +277,7 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 .project-cover { margin-block: clamp(18px,3vw,35px) clamp(26px,4vw,54px); }
 .project-cover img { object-fit: contain; width: 100%; max-height: none; background: transparent; }
 .warmth-portrait { position: relative; }
-.warmth-portrait :is(img, canvas) { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 883; }
+.warmth-portrait :is(img, canvas) { display: block; width: 100%; height: auto; }
 .warmth-portrait [hidden] { display: none; }
 .warmth-portrait-caption { margin-top: .55rem; text-align: center; }
 .warmth-slider {
