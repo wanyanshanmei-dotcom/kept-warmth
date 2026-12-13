@@ -7,6 +7,10 @@
     --line: #404040;
     --display: "Instrument Serif", Georgia, serif;
     --ui: "DM Sans", Arial, sans-serif;
+    --method-figure-width: 42rem;
+    --method-overview-width: 46rem;
+    --method-figure-gap: clamp(.6rem, 1.3vw, .9rem);
+    --method-film-width: 15rem;
     box-sizing: border-box;
     background: var(--paper);
     color: var(--ink);
@@ -33,11 +37,8 @@
   }
   #method .overview-steps > li + li { margin-top: .22rem; }
   #method .overview-figure {
-    margin-top: 1rem;
-    max-width: 44rem;
-    border: 1px solid #ddd9cc;
-    background: #090909;
-    padding: 1rem .9rem .75rem;
+    margin-top: 1.1rem;
+    max-width: var(--method-overview-width);
   }
   #method .overview-flow {
     display: grid;
@@ -47,7 +48,7 @@
   }
   #method .overview-stage { min-width: 0; }
   #method .stage-evidence {
-    height: 4.8rem;
+    height: 5.15rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -62,7 +63,7 @@
   }
   #method .source-evidence { flex-direction: column; gap: .35rem; }
   #method img { display: block; object-fit: cover; }
-  #method .art-thumb { width: min(100%, 5rem); height: 3.15rem; object-fit: contain; }
+  #method .art-thumb { width: min(100%, 5.4rem); height: 3.4rem; object-fit: contain; }
   #method .waveform {
     display: flex;
     gap: 1px;
@@ -78,8 +79,8 @@
     gap: .32rem;
   }
   #method .book-diagrams img {
-    width: min(100%, 4.65rem);
-    height: 3.1rem;
+    width: min(100%, 5rem);
+    height: 3.35rem;
     object-fit: contain;
     mix-blend-mode: screen;
   }
@@ -87,12 +88,12 @@
   #method .walk-lines { filter: grayscale(1) invert(1) contrast(1.2) brightness(1.8); }
   #method .book-tool > p { font-size: .76rem; }
   #method .frame-evidence { gap: .16rem; }
-  #method .frame-evidence img { width: calc((100% - .32rem) / 3); height: auto; aspect-ratio: 1; border: 1px solid #343434; }
-  #method .film-thumb { width: min(100%, 4.8rem); height: auto; aspect-ratio: 1; }
+  #method .frame-evidence img { width: calc((100% - .32rem) / 3); height: auto; aspect-ratio: 1; }
+  #method .film-thumb { width: min(100%, 5.15rem); height: auto; aspect-ratio: 1; }
   #method .flow-arrow {
     position: relative;
     align-self: start;
-    margin-top: 2.4rem;
+    margin-top: 2.575rem;
     border-top: 1px solid #b7a0c3;
   }
   #method .flow-arrow::after {
@@ -108,7 +109,6 @@
   }
   #method .overview-transition { margin-top: .8rem; color: #e8e8e8; }
   @container (max-width: 543px) {
-    #method .overview-figure { padding: .8rem; }
     #method .overview-flow { grid-template-columns: minmax(0,1fr); gap: .26rem; }
     #method .overview-stage {
       display: grid;
@@ -117,7 +117,7 @@
       gap: .7rem;
     }
     #method .overview-stage > p { text-align: left; margin: 0; }
-    #method .stage-evidence { height: 4.15rem; }
+    #method .stage-evidence { height: 4.35rem; }
     #method .book-diagrams { grid-template-columns: minmax(0,1fr); gap: .15rem; }
     #method .book-tool { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: .7rem; align-items: center; }
     #method .book-tool > p { margin: 0; text-align: left; }
@@ -150,8 +150,8 @@
   #method .input-examples {
     display: grid;
     grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 1rem 1.4rem;
-    max-width: 44rem;
+    gap: 1rem var(--method-figure-gap);
+    max-width: var(--method-figure-width);
     margin-top: .8rem;
   }
   #method .input-example {
@@ -175,9 +175,7 @@
   }
   #method :is(.pixel-example,.sound-example) {
     min-height: 10rem;
-    border: 1px solid #ddd9cc;
-    padding: .72rem;
-    background: #090909;
+    padding-block: .2rem;
   }
   #method .pixel-example {
     position: relative;
@@ -243,7 +241,7 @@
   #method .sound-plot {
     position: relative;
     grid-column: 2;
-    height: clamp(6.1rem,14vw,7rem);
+    height: clamp(6.4rem,17vw,8.25rem);
   }
   #method .sound-plot img { width: 100%; height: 100%; object-fit: fill; }
   #method .sound-time { grid-column: 2; display: flex; justify-content: space-between; }
@@ -264,11 +262,8 @@
     color: #e8e8e8;
   }
   #method .color-figure {
-    max-width: 44rem;
+    max-width: var(--method-figure-width);
     margin: .85rem 0 0;
-    padding: .72rem;
-    border: 1px solid #ddd9cc;
-    background: #090909;
     font: 600 .81rem/1.3 var(--ui);
     color: #ecd8f6;
     --diagram-line: #b7a8be;
@@ -420,6 +415,14 @@
     aspect-ratio: 1;
   }
   #method .color-target-image > img { position: absolute; inset: 0; }
+  @container (min-width: 577px) {
+    #method .color-flow {
+      grid-template-columns: minmax(8.45rem,1.15fr) 1.35rem minmax(4.7rem,.7fr) 1.35rem auto;
+    }
+    #method :is(.color-position-grid,.color-music-sample) { width: 3.7rem; height: 3.7rem; }
+    #method .color-network img { width: min(100%,4.9rem); }
+    #method .color-result { --target-size: clamp(5.4rem,13vw,6.3rem); }
+  }
   @container (max-width: 576px) {
     #method .color-flow { grid-template-columns: minmax(0,1fr); grid-template-rows: none; gap: .7rem; }
     #method :is(.color-inputs,.color-arrow-input,.color-network,.color-arrow-result,.color-result) { grid-area: auto; }
@@ -455,10 +458,10 @@
   }
   #method .walk-factors li + li { margin-top: .3rem; }
   #method .walk-comparison {
-    max-width: 44rem;
+    max-width: var(--method-figure-width);
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: .65rem;
+    gap: var(--method-figure-gap);
     margin-top: .85rem;
   }
   #method .walk-panel { margin: 0; }
@@ -466,11 +469,9 @@
     position: relative;
     aspect-ratio: 26 / 17;
     isolation: isolate;
-    box-shadow: inset 0 0 0 1px #625766;
     overflow: hidden;
   }
   #method .walk-diagram {
-    background-color: #0c0c0c;
     background-image: linear-gradient(90deg,#28242a 1px,transparent 1px),linear-gradient(#28242a 1px,transparent 1px);
     background-size: 12.5% 16.6667%;
     background-position: center;
@@ -521,8 +522,8 @@
   #method .method-frame-strip {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: .65rem;
-    max-width: 44rem;
+    gap: var(--method-figure-gap);
+    max-width: var(--method-figure-width);
     margin-top: .85rem;
   }
   #method :is(.method-frame-strip figure,.method-film-example) { margin: 0; }
@@ -547,15 +548,15 @@
   }
   #method .method-film-layout {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(10rem,14rem);
+    grid-template-columns: minmax(0,1fr) minmax(10rem,var(--method-film-width));
     gap: 1.15rem;
-    max-width: 44rem;
+    max-width: var(--method-figure-width);
     align-items: start;
     margin-top: .55rem;
   }
   #method .method-film-copy p:first-child { margin-top: 0; }
   @container (max-width: 468px) {
     #method .method-film-layout { grid-template-columns: minmax(0,1fr); gap: .75rem; }
-    #method .method-film-example { width: min(100%,14rem); }
+    #method .method-film-example { width: min(100%,var(--method-film-width)); }
     #method .method-frame-strip { gap: .4rem; }
   }
