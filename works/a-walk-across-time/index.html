@@ -24,14 +24,21 @@
   </nav>
 </header>
 
-  <main id="main" class="shell case-layout case-layout--has-links">
+  <main id="main" class="shell case-layout">
     <header class="case-header">
       <h1>A Walk Across Time</h1>
       <p class="project-summary">Hear your life alongside Su Shi’s at the same ages, as a duet for piano and flute.</p>
     </header>
-    <nav class="case-links" aria-label="A Walk Across Time links">
-      <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/a-walk-across-time/">Try A Walk Across Time</a></li></ul>
-    </nav>
+    <aside class="case-sidebar">
+      <nav aria-labelledby="case-contents-title">
+        <h2 id="case-contents-title">On this page</h2>
+        <ul class="bare"><li><a href="#example">Listen to the duet</a></li><li><a href="#how-to">How to try it</a></li><li><a href="#purpose">How it began</a></li><li><a href="#method">Method</a></li><li><a href="#resources">References and resources</a></li></ul>
+      </nav>
+      <nav aria-labelledby="case-links-title">
+        <h2 id="case-links-title">Links</h2>
+        <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/a-walk-across-time/">Try A Walk Across Time</a></li><li><a href="https://github.com/wanyanshanmei-dotcom/a-walk-across-time">GitHub</a></li></ul>
+      </nav>
+    </aside>
     <article class="case-content">
       <section class="case-evidence" id="example" aria-label="Duet example">
     <figure class="walk-video"><video controls playsinline preload="none" poster="../../assets/walk-demo.webp?v=story-editor" src="../../assets/walk-demo.mp4?v=story-editor" aria-label="Watch the two timelines and hear the piano and flute duet"></video><figcaption>A fictional personal timeline on piano and Su Shi’s on flute, from ages 10 to 30.</figcaption></figure>
@@ -442,8 +449,6 @@
 })();
 </script>
 </div>
-
-
       <section class="case-section" id="resources">
     <h2>References and resources</h2>
     <div id="references"><ul class="bare source-list"><li><a href="https://fns.pdsu.edu.cn/info/1062/1655.htm">A short chronology of Su Shi</a><span>Historical chronology published by Pingdingshan University, in Chinese.</span></li><li><a href="https://zh.wikisource.org/wiki/宋史/卷338">History of Song, volume 338</a><span>Su Shi’s biography in the original Chinese.</span></li><li><a href="https://github.com/Tonejs/audio/blob/master/salamander/README">Salamander Grand Piano</a><span>Alexander Holm’s piano recordings, CC BY 3.0, distributed through Tone.js and adapted for playback.</span></li></ul></div>

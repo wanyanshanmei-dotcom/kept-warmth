@@ -95,82 +95,36 @@ if (background && backgroundToggle) {
 const warmthCanvas = document.querySelector('.warmth-canvas');
 if (warmthCanvas) {
   async function mountWarmthPreview() {
-    const cursor = document.querySelector('.warmth-cursor');
+    const slider = document.querySelector('.warmth-slider');
     const output = document.querySelector('.warmth-count');
-    const reset = document.querySelector('.warmth-reset');
     const photo = new Image();
     photo.src = warmthCanvas.dataset.photo;
+    await photo.decode();
 
-    const [orderResponse] = await Promise.all([
-      fetch(warmthCanvas.dataset.order),
-      import('./assets/warmth/voronoi-portrait.js'),
-      photo.decode(),
-    ]);
-    if (!orderResponse.ok) throw new Error('The region order could not be loaded.');
-    const order = await orderResponse.json();
-    const count = Number(warmthCanvas.dataset.regions);
-    const initial = order.slice(0, Number(warmthCanvas.dataset.initiallyLit));
-    const { create, draw, pointAt } = window.WarmthVoronoi;
+    const count = Number(slider.max);
+    const { create, draw } = window.WarmthVoronoi;
     const portrait = create(photo, count);
-    let lit = new Set(initial);
-    let cursorX = .5;
-    let cursorY = .5;
+    const order = portrait.seeds.map(([x, y], region) => ({x, y, region}))
+      .sort((a, b) => a.x - b.x || a.y - b.y)
+      .map(seed => seed.region);
+    let pendingFrame = null;
 
     function render() {
-      draw(warmthCanvas, portrait, lit);
-      output.value = `${lit.size} / ${count} areas lit`;
+      pendingFrame = null;
+      const lit = Number(slider.value);
+      draw(warmthCanvas, portrait, order.slice(0, lit));
+      output.value = `${lit} / ${count} areas lit`;
+      slider.setAttribute('aria-valuetext', output.value);
     }
 
-    function lightAt(x, y) {
-      const region = pointAt(portrait, x, y);
-      if (lit.has(region)) return;
-      lit.add(region);
-      render();
-    }
-
-    function showCursor() {
-      cursor.style.left = `${cursorX * 100}%`;
-      cursor.style.top = `${cursorY * 100}%`;
-      cursor.hidden = false;
-    }
-
-    warmthCanvas.addEventListener('click', event => {
-      const bounds = warmthCanvas.getBoundingClientRect();
-      cursor.hidden = true;
-      lightAt((event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height);
-    });
-    const step = 1 / 20;
-    const directions = new Map([
-      ['ArrowDown', [0, step]], ['ArrowLeft', [-step, 0]],
-      ['ArrowRight', [step, 0]], ['ArrowUp', [0, -step]],
-    ]);
-    warmthCanvas.addEventListener('keydown', event => {
-      const movement = directions.get(event.key);
-      if (movement) {
-        event.preventDefault();
-        cursorX = Math.max(.01, Math.min(.99, cursorX + movement[0]));
-        cursorY = Math.max(.01, Math.min(.99, cursorY + movement[1]));
-        showCursor();
-      } else if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        showCursor();
-        lightAt(cursorX, cursorY);
-      }
-    });
-    warmthCanvas.addEventListener('blur', () => { cursor.hidden = true; });
-    reset.addEventListener('click', () => {
-      lit = new Set(initial);
-      cursorX = .5;
-      cursorY = .5;
-      cursor.hidden = true;
-      render();
+    slider.addEventListener('input', () => {
+      if (pendingFrame === null) pendingFrame = requestAnimationFrame(render);
     });
 
     render();
     document.querySelector('.warmth-poster').hidden = true;
     warmthCanvas.hidden = false;
-    document.querySelector('.warmth-instructions').hidden = false;
-    reset.hidden = false;
+    document.querySelector('.warmth-portrait-caption').hidden = false;
   }
 
   mountWarmthPreview().catch(error => console.warn('The interactive preview is unavailable.', error));

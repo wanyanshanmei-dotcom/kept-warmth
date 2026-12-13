@@ -15,15 +15,17 @@ https://github.com/Tonejs/audio/tree/master/salamander
 https://wanyanshanmei-dotcom.github.io/a-walk-across-time/
 
 Inner Landscapes Studio
-The Studio plays The Pond Keeps Time, based on Childe Hassam’s The Little Pond, Appledore (1890), a public-domain painting from the Art Institute of Chicago. Music is Jazz Cafe Music_61Sec by prettyjohn1 (Pixabay). The portfolio uses the same poster as the public Studio.
+The portfolio’s Studio example still comes from The Pond Keeps Time, based on Childe Hassam’s The Little Pond, Appledore (1890), a public-domain painting from the Art Institute of Chicago. Music is Jazz Cafe Music_61Sec by prettyjohn1 (Pixabay).
 https://www.artic.edu/artworks/105462
 https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/
 
 Inner Landscapes original films
-Five works come from the submission archive prepared for Oceanside Museum of Art. Calm, Joy and Anxiety also appear in the SIGCSE slides. Each film is a web encode of the full original with its soundtrack. The homepage background is a silent excerpt of The Sea After Everyone Leaves (Loneliness).
+Calm, Joy and Anxiety also appear in the SIGCSE slides. Each film is a web encode of the full original with its soundtrack. The homepage background is a silent excerpt of The Sea After Everyone Leaves (Loneliness).
 Calm — Where the Cliffs Breathe: Monet, Cliff Walk at Pourville; Silentvoice, Abstract Piano.
 Joy — The Field Learns to Dance: Monet, Poppy Field (Giverny); MonolithAudio, Happy Funky Polka Folk.
 Anxiety — When the Horizon Catches Fire: Inness, A Marine; u_lz2hatwzm5, Intense Orchestral Piece Anxiety and Suspense.
+Method’s Anxiety color comparison uses the public-domain Art Institute of Chicago reproduction of A Marine via Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:George_Inness_-_A_Marine.jpg
 Loneliness — The Sea After Everyone Leaves: Whistler, Violet and Silver—The Deep Sea; BreakzStudios, Acoustic Folk Melancholy – Sunset (Short Version).
 Hope — Toward the Open Horizon: Kensett, Near Newport; alex-morgan, Documentary Discovery Wide Horizon.
 Art Institute of Chicago open-access artwork and the individual Pixabay track URLs are linked in the case study.

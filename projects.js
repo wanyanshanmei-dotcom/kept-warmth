@@ -3,7 +3,9 @@ export const projects = [
     id: 'albert-flower',
     title: 'Albert Flower',
     summary: 'A dorm lounge installation that invited neighbors to leave a note and receive a handwritten reply.',
-    links: [],
+    links: [
+      {label: 'Original invitation', href: '../../assets/albert-letter-clean.webp'},
+    ],
     sections: [
       {
         heading: 'How it began',
@@ -28,6 +30,7 @@ export const projects = [
     summary: 'Choose a place in a photograph. Leave a memory to bring that part into focus.',
     links: [
       {label: 'Try The Warmth We Keep', href: 'https://wanyanshanmei-dotcom.github.io/light-the-warmth/studio.html'},
+      {label: 'GitHub', href: 'https://github.com/wanyanshanmei-dotcom/light-the-warmth'},
     ],
     guide: {
       intro: 'In the studio, choose a place in your own photograph and leave a memory there.',
@@ -39,21 +42,14 @@ export const projects = [
       figure: {
         file: 'warmth-voronoi-studio.webp',
         alt: 'The studio with the original seaside photograph, its softened portrait, and the Add a memory dialog.',
-        caption: 'The portrait previews the selected region while you write a memory.',
       },
     },
     sections: [
       {
         heading: 'How it began',
         body: [
-          'One difficult moment with someone close can crowd out all the small ways they’ve cared for you. A photo of my family dog had a way of bringing those memories back. I wanted those small moments to have somewhere to stay. Here, writing one down brings a little more of the photograph into focus.',
-        ],
-      },
-      {
-        id: 'precedent',
-        heading: 'Related work',
-        body: [
-          'George Legrady’s Visegrád-Voronoi rearranges seven family photographs into a series of prints. PicMemory lets family members attach a story to a detail in a photograph. In my piece, a detail is both a place to leave a memory and the part of the image that comes back into focus when you save it.',
+          'On a hard day, it can feel like there’s nothing good to hold on to. After an argument with a friend, it’s easy to feel lonely and forget all the good times you’ve had together.',
+          'I made this piece as a place to keep those memories. A picture with a friend can bring back a good day. A photo of myself as a child reminds me how many good memories I already have. When I look back at those days, the world feels a little less bleak.',
         ],
       },
       {
@@ -72,12 +68,7 @@ export const projects = [
       {title: 'Bring the selected region into focus', body: 'The studio uses the pixel under your tap to find the region, then shows the photograph’s own colors and details there. A Gaussian blur on the reveal mask softens the transition into the surrounding haze. Save & light keeps the region lit and stores your text in IndexedDB. Select the same region later to find that entry.'},
     ],
     references: [
-      {label: 'Visegrád-Voronoi', href: 'https://www.mat.ucsb.edu/~g.legrady/glWeb/Projects/vv/VisegradVoronoi.pdf#page=2', note: 'George Legrady’s prints from seven family photographs.'},
-      {label: 'PicMemory', href: 'https://iagentntu.github.io/people/pdf/Lee_CHI16.pdf#page=2', note: 'Hung-Chi Lee and Jane Yung-jen Hsu’s CHI 2016 demonstration of family stories attached to photographs.'},
-    ],
-    sources: [
-      {label: 'Studio and source code', href: 'https://github.com/wanyanshanmei-dotcom/light-the-warmth', note: 'JavaScript for the Voronoi regions, the soft reveal, and the local journal.'},
-      {label: 'Earlier dot-portrait edition', href: 'https://wanyanshanmei-dotcom.github.io/the-warmth-we-keep-dot-portrait/', note: 'The archived stippled portrait and its original studio.'},
+      {label: 'Georges Voronoï’s original paper (1908)', href: 'https://doi.org/10.1515/crll.1908.134.198', note: 'The original geometric work behind the Voronoi diagram.'},
     ],
   },
   {
@@ -86,6 +77,7 @@ export const projects = [
     summary: 'Hear your life alongside Su Shi’s at the same ages, as a duet for piano and flute.',
     links: [
       {label: 'Try A Walk Across Time', href: 'https://wanyanshanmei-dotcom.github.io/a-walk-across-time/'},
+      {label: 'GitHub', href: 'https://github.com/wanyanshanmei-dotcom/a-walk-across-time'},
     ],
     guide: {
       intro: 'Start with one moment that changed something for you. The project places it beside Su Shi’s story at the same age and turns the two timelines into music. Su Shi’s chronology gives you all 35 events, including ones outside the duet’s age range.',
@@ -131,8 +123,8 @@ export const projects = [
     title: 'Inner Landscapes',
     summary: 'A neural painting system that uses music and images to make films about emotion.',
     links: [
-      {label: 'Try Inner Landscape', href: 'https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/'},
-      {label: 'Math+Code+Art tutorial', href: 'https://math-code-art.github.io/tutorials/random-walk-neural/'},
+      {label: 'Try Inner Landscapes Studio', href: 'https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/'},
+      {label: 'Book', href: 'https://math-code-art.github.io/book/coordinate-networks-cppn/'},
       {label: 'GitHub', href: 'https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio'},
     ],
     sections: [
@@ -195,38 +187,53 @@ export const projects = [
       [
         'The teaching materials were developed through Math+Code+Art at the ',
         {label: 'UCLA Artificial Intelligence & Visual Computing Lab', href: 'https://www.math.ucla.edu/aivc/'},
-        '. The ',
-        {label: 'Inner Landscapes chapter', href: 'https://math-code-art.github.io/book/inner-landscapes/'},
-        ' brings together the visualizer and random-walk painter. With the open ',
-        {label: 'teaching notebooks', href: 'https://github.com/math-code-art/tutorials'},
-        ', readers can follow the ',
-        {label: 'Neural Music Visualizer', href: 'https://math-code-art.github.io/tutorials/neural-music-visualizer/'},
-        ' and random-walk tutorials, change an image or a sound feature, and see what changes on the canvas.',
+        '.',
+      ],
+      [
+        {label: 'Chapter 4 · Coordinate Networks and CPPNs', href: 'https://math-code-art.github.io/book/coordinate-networks-cppn/'},
+        ' shows how to build a neural network that predicts colors from a position and the music.',
+      ],
+      [
+        {label: 'Chapter 5 · Random-Walk Painting with Neural Guidance', href: 'https://math-code-art.github.io/book/random-walk-painting/'},
+        ' explains how a random walk moves the brush and turns those colors into strokes.',
+      ],
+      [
+        {label: 'Chapter 11 · Inner Landscapes', href: 'https://math-code-art.github.io/book/inner-landscapes/'},
+        ' shows how we put the color and movement together to make the films.',
+      ],
+      [
+        'The ',
+        {label: 'Studio code is on GitHub', href: 'https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio'},
+        ' so you can run it and try changes yourself.',
       ],
     ],
     studio: [
-      [
-        'Play The Pond Keeps Time, a finished film based on Childe Hassam’s ',
-        {label: 'The Little Pond, Appledore', href: 'https://www.artic.edu/artworks/105462'},
-        ' (1890), set to ',
-        {label: 'Jazz Cafe Music_61Sec', href: 'https://pixabay.com/music/bossa-nova-jazz-cafe-music-61sec-505062/'},
-        ' by prettyjohn1. To make a film of your own, bring an artwork, choose up to 30 seconds from a piece of music, and adjust the brushes.',
-      ],
+      'To make a film of your own, bring an artwork and choose up to 30 seconds from a piece of music. Adjust the brushes if you like, then select Generate video.',
     ],
     credits: [
       'Advised by Jiayin Lu and Wanxi Yang.',
       'Worked with Hanyin Coco Zhang.',
     ],
-    presentations: [
+    outcomes: [
       {
-        heading: 'ACM SIGCSE Virtual 2026',
-        action: 'Presented Inner Landscapes as a student speaker in the Math+Code+Art special session.',
+        heading: 'Inner Landscapes',
+        action: 'Student talk in the Math+Code+Art special session at ACM SIGCSE Virtual 2026.',
         href: 'https://sigcsevirtual2026.acm.org/details/sigcse-virtual-2026-special-sessions/2/Math-Code-Art-An-Initiative-for-Learning-Mathematics-and-Computation-Through-Creativ',
       },
       {
-        heading: 'UCLA Program in Computing Spotlight Seminar',
-        action: 'Demonstrated an early music-driven neural visualizer to UCLA undergraduates.',
+        heading: 'Visualizing Music with Neural Networks',
+        action: 'UCLA PIC Spotlight Seminar, January 21, 2026. A demo of how a neural network uses music to animate a reference image.',
         href: 'https://datax.ucla.edu/news-events/events/program-computing-pic-spotlight-seminar',
+      },
+      {
+        heading: 'Math+Code+Art book',
+        action: 'I contributed to this forthcoming book from World Scientific.',
+        href: 'https://math-code-art.github.io/news/',
+      },
+      {
+        heading: 'Algorithmic Forms',
+        action: 'I contributed Inner Landscapes to this upcoming exhibition at the Oceanside Museum of Art, scheduled for August 2027 to February 2028.',
+        href: 'https://math-code-art.github.io/news/',
       },
     ],
     sources: [

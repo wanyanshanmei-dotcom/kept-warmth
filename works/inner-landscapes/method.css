@@ -14,9 +14,9 @@
     box-sizing: border-box;
     background: var(--paper);
     color: var(--ink);
-    font: 400 1rem/1.6 var(--ui);
+    font: inherit;
     border-top: 1px solid var(--line);
-    padding: clamp(18px, 2.5vw, 38px) clamp(16px, 2.5vw, 26px);
+    padding-block: clamp(18px, 2.5vw, 38px);
   }
   #method * { box-sizing: border-box; }
   #method :is(figure,p,h2,h3) { margin: 0; }
@@ -27,15 +27,44 @@
   }
   #method .method-overview { margin-top: 16px; }
   #method :is(h3,li,p) { font-family: var(--ui) !important; }
-  #method h3 { font-size: 1.11rem; font-weight: 700; line-height: 1.6; }
+  #method h3 { font-size: 1.18em; font-weight: 700; line-height: 1.4; }
   #method .overview-steps {
-    max-width: 76ch;
+    max-width: 65ch;
     margin: .55rem 0 0;
     padding-inline-start: 1.25rem;
     list-style: decimal;
     color: #e8e8e8;
   }
   #method .overview-steps > li + li { margin-top: .22rem; }
+  #method .overview-steps strong,
+  #method .emotion-method p > strong { color: var(--case-accent, #dfccea); }
+  #method .emotion-method > p { max-width: 65ch; }
+  #method .emotion-method > p + p { margin-top: .68rem; }
+  #method .emotion-color {
+    max-width: 33rem;
+    margin-block: 1.15rem;
+  }
+  #method .emotion-filters { position: absolute; }
+  #method .emotion-color-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem var(--method-figure-gap);
+  }
+  #method .emotion-color-pair + .emotion-color-pair { margin-top: .85rem; }
+  #method .emotion-color-pair h4 {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 .55rem;
+    margin: 0;
+    color: var(--case-accent, #dfccea);
+    font: 600 .95rem/1.35 var(--ui);
+  }
+  #method .emotion-color-pair img { width: 100%; height: auto; aspect-ratio: 5 / 4; }
+  #method .emotion-color :is(figcaption,span) { color: #d3d3d3; font: 400 .86rem/1.4 var(--ui); }
+  #method .emotion-color-pair div > span { display: block; margin-top: .35rem; }
+  #method .emotion-color figcaption { margin-top: .72rem; }
   #method .overview-figure {
     margin-top: 1.1rem;
     max-width: var(--method-overview-width);

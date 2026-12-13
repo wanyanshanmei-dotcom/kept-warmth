@@ -26,14 +26,21 @@
   </nav>
 </header>
 
-  <main id="main" class="shell case-layout case-layout--has-links">
+  <main id="main" class="shell case-layout">
     <header class="case-header">
       <h1>Inner Landscapes</h1>
       <p class="project-summary">A neural painting system that uses music and images to make films about emotion.</p>
     </header>
-    <nav class="case-links" aria-label="Inner Landscapes links">
-      <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Try Inner Landscape</a></li><li><a href="https://math-code-art.github.io/tutorials/random-walk-neural/">Math+Code+Art tutorial</a></li><li><a href="https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio">GitHub</a></li></ul>
-    </nav>
+    <aside class="case-sidebar">
+      <nav aria-labelledby="case-contents-title">
+        <h2 id="case-contents-title">On this page</h2>
+        <ul class="bare"><li><a href="#example">Films</a></li><li><a href="#purpose">How it began</a></li><li><a href="#precedent">Related work</a></li><li><a href="#method">Method</a><ul class="bare"><li><a href="#emotion">How we shape emotion</a></li></ul></li><li><a href="#teaching">Teaching</a></li><li><a href="#try-studio">Try the Studio</a></li><li><a href="#outcomes">Presentations, Publications &amp; Exhibitions</a></li><li><a href="#resources">Credits</a></li></ul>
+      </nav>
+      <nav aria-labelledby="case-links-title">
+        <h2 id="case-links-title">Links</h2>
+        <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Try Inner Landscapes Studio</a></li><li><a href="https://math-code-art.github.io/book/coordinate-networks-cppn/">Book</a></li><li><a href="https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio">GitHub</a></li></ul>
+      </nav>
+    </aside>
     <article class="case-content">
 
     <section class="original-gallery" id="example" aria-label="Films by emotion" data-film-gallery>
@@ -56,10 +63,9 @@
         <figcaption>Hope</figcaption>
         <video controls playsinline preload="none" aria-label="Play Hope" poster="../../assets/inner-museum-hope.webp" src="../../assets/inner-museum-hope-web.mp4"></video>
       </figure></div>
-      <p class="try-link"><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Do you want to try it by yourself?</a></p>
     </section>
-
-      <section class="case-section" id="purpose"><h2>How it began</h2><p>Inner Landscapes began as a way to learn how a neural network works by making it paint. The experiment starts with a painting and a song. If a brush returns to the same spot after the music changes, what color should it leave? The network’s answer becomes a mark on the canvas.</p><p>The brush could leave a few soft marks during a quiet passage, then bunch up and turn sharply when the music grew tense. The five films explore how those changes in movement and color can express a feeling.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p><a href="https://kayoyin.github.io/blog/post/neuromv/">NeuroMV</a> by Kevin Chen, Maya Shen, Kayo Yin, and Kenneth Zheng queries a neural network at individual image positions to generate each frame. Inner Landscapes adapts that idea to color strokes on an accumulating canvas. Earlier marks remain visible, carrying traces of past moments in the music.</p></section>
+      <section class="case-section" id="purpose"><h2>How it began</h2><p>Inner Landscapes began as a way to learn how a neural network works by making it paint. The experiment starts with a painting and a song. If a brush returns to the same spot after the music changes, what color should it leave? The network’s answer becomes a mark on the canvas.</p><p>The brush could leave a few soft marks during a quiet passage, then bunch up and turn sharply when the music grew tense. The five films explore how those changes in movement and color can express a feeling.</p></section>
+      <section class="case-section" id="precedent"><h2>Related work</h2><p><a href="https://kayoyin.github.io/blog/post/neuromv/">NeuroMV</a> by Kevin Chen, Maya Shen, Kayo Yin, and Kenneth Zheng queries a neural network at individual image positions to generate each frame. Inner Landscapes adapts that idea to color strokes on an accumulating canvas. Earlier marks remain visible, carrying traces of past moments in the music.</p></section>
       <section id="method" lang="en" aria-labelledby="inner-method-preview-title">
   <h2 id="inner-method-preview-title">Method</h2>
   <div class="method-overview">
@@ -271,25 +277,80 @@
       </figure>
     </div>
   </section>
+  <section class="method-closing emotion-method" id="emotion" aria-labelledby="emotion-title">
+    <h3 id="emotion-title">How we shape emotion</h3>
+    <p>For each of the five films, we started with a feeling and chose a painting and music to go with it. That feeling also guided the color and movement of the brush.</p>
+    <p><strong>Color.</strong> The network predicts a red, green, and blue value for each stroke. We shift those values as the brush paints, like adding a filter. Calm gets a cooler tint, while Anxiety gets a warmer one.</p>
+    <figure class="emotion-color">
+      <svg class="emotion-filters" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="calm-color-shift" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="linear" intercept="-.07843137"/>
+              <feFuncG type="linear" intercept=".03921569"/>
+              <feFuncB type="linear" intercept=".15686275"/>
+            </feComponentTransfer>
+          </filter>
+          <filter id="anxiety-color-shift" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="linear" intercept=".15686275"/>
+              <feFuncG type="linear" intercept="-.03921569"/>
+              <feFuncB type="linear" intercept="-.11764706"/>
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <div class="emotion-color-pair">
+        <h4>Calm <span>Where the Cliffs Breathe</span></h4>
+        <div>
+          <img src="./method-media/reference-painting.webp" width="260" height="208" loading="lazy" decoding="async" alt="Monet’s Cliff Walk at Pourville in its original colors">
+          <span>Before</span>
+        </div>
+        <div>
+          <img src="./method-media/reference-painting.webp" width="260" height="208" loading="lazy" decoding="async" alt="The same cliff scene with cooler blues" style="filter: url(#calm-color-shift)">
+          <span>After</span>
+        </div>
+      </div>
+      <div class="emotion-color-pair">
+        <h4>Anxiety <span>When the Horizon Catches Fire</span></h4>
+        <div>
+          <img src="./method-media/anxiety-reference.webp" width="800" height="520" loading="lazy" decoding="async" alt="Inness’s A Marine in its original colors">
+          <span>Before</span>
+        </div>
+        <div>
+          <img src="./method-media/anxiety-reference.webp" width="800" height="520" loading="lazy" decoding="async" alt="The same seascape with warmer reds and browns" style="filter: url(#anxiety-color-shift)">
+          <span>After</span>
+        </div>
+      </div>
+      <figcaption>Here the color shift is shown on each film’s reference painting. In the films, it’s applied to the brushstrokes.</figcaption>
+    </figure>
+    <p><strong>Movement.</strong> The brush still responds to the music. We change how far it moves, how much it can turn, and how wide the strokes are. At the same music intensity, Calm’s settings favor shorter moves, gentler turns, and broader strokes. Anxiety’s favor longer moves, sharper turns, and thinner strokes.</p>
+  </section>
 </section>
       <section class="case-section" id="teaching">
     <h2>Teaching</h2>
-    <p>The teaching materials were developed through Math+Code+Art at the <a href="https://www.math.ucla.edu/aivc/">UCLA Artificial Intelligence &amp; Visual Computing Lab</a>. The <a href="https://math-code-art.github.io/book/inner-landscapes/">Inner Landscapes chapter</a> brings together the visualizer and random-walk painter. With the open <a href="https://github.com/math-code-art/tutorials">teaching notebooks</a>, readers can follow the <a href="https://math-code-art.github.io/tutorials/neural-music-visualizer/">Neural Music Visualizer</a> and random-walk tutorials, change an image or a sound feature, and see what changes on the canvas.</p>
+    <p>The teaching materials were developed through Math+Code+Art at the <a href="https://www.math.ucla.edu/aivc/">UCLA Artificial Intelligence &amp; Visual Computing Lab</a>.</p><p><a href="https://math-code-art.github.io/book/coordinate-networks-cppn/">Chapter 4 · Coordinate Networks and CPPNs</a> shows how to build a neural network that predicts colors from a position and the music.</p><p><a href="https://math-code-art.github.io/book/random-walk-painting/">Chapter 5 · Random-Walk Painting with Neural Guidance</a> explains how a random walk moves the brush and turns those colors into strokes.</p><p><a href="https://math-code-art.github.io/book/inner-landscapes/">Chapter 11 · Inner Landscapes</a> shows how we put the color and movement together to make the films.</p><p>The <a href="https://github.com/wanyanshanmei-dotcom/inner-landscapes-studio">Studio code is on GitHub</a> so you can run it and try changes yourself.</p>
   </section>
-  <section class="case-section" id="try-studio">
+      <section class="case-section" id="try-studio">
     <h2>Try Inner Landscapes Studio</h2>
-    <p>Play The Pond Keeps Time, a finished film based on Childe Hassam’s <a href="https://www.artic.edu/artworks/105462">The Little Pond, Appledore</a> (1890), set to <a href="https://pixabay.com/music/bossa-nova-jazz-cafe-music-61sec-505062/">Jazz Cafe Music_61Sec</a> by prettyjohn1. To make a film of your own, bring an artwork, choose up to 30 seconds from a piece of music, and adjust the brushes.</p>
-    <figure><img class="evidence-image" src="../../assets/inner-studio-appledore.webp?v=pond-film" alt="A frame from The Pond Keeps Time, based on The Little Pond, Appledore." loading="lazy" decoding="async"></figure>
+    <p>To make a film of your own, bring an artwork and choose up to 30 seconds from a piece of music. Adjust the brushes if you like, then select Generate video.</p>
     <p class="try-link"><a href="https://wanyanshanmei-dotcom.github.io/inner-landscapes-studio/">Open the Studio</a></p>
+    <figure><img class="evidence-image" src="../../assets/inner-studio-appledore.webp?v=pond-film" alt="An example frame made with Inner Landscapes Studio." loading="lazy" decoding="async"></figure>
   </section>
       <section class="case-section" id="outcomes">
-    <h2>Presentations</h2>
+    <h2>Presentations, Publications &amp; Exhibitions</h2>
     <article class="presentation">
-      <h3><a href="https://sigcsevirtual2026.acm.org/details/sigcse-virtual-2026-special-sessions/2/Math-Code-Art-An-Initiative-for-Learning-Mathematics-and-Computation-Through-Creativ">ACM SIGCSE Virtual 2026</a></h3>
-      <p>Presented Inner Landscapes as a student speaker in the Math+Code+Art special session.</p>
+      <h3><a href="https://sigcsevirtual2026.acm.org/details/sigcse-virtual-2026-special-sessions/2/Math-Code-Art-An-Initiative-for-Learning-Mathematics-and-Computation-Through-Creativ">Inner Landscapes</a></h3>
+      <p>Student talk in the Math+Code+Art special session at ACM SIGCSE Virtual 2026.</p>
     </article><article class="presentation">
-      <h3><a href="https://datax.ucla.edu/news-events/events/program-computing-pic-spotlight-seminar">UCLA Program in Computing Spotlight Seminar</a></h3>
-      <p>Demonstrated an early music-driven neural visualizer to UCLA undergraduates.</p>
+      <h3><a href="https://datax.ucla.edu/news-events/events/program-computing-pic-spotlight-seminar">Visualizing Music with Neural Networks</a></h3>
+      <p>UCLA PIC Spotlight Seminar, January 21, 2026. A demo of how a neural network uses music to animate a reference image.</p>
+    </article><article class="presentation">
+      <h3><a href="https://math-code-art.github.io/news/">Math+Code+Art book</a></h3>
+      <p>I contributed to this forthcoming book from World Scientific.</p>
+    </article><article class="presentation">
+      <h3><a href="https://math-code-art.github.io/news/">Algorithmic Forms</a></h3>
+      <p>I contributed Inner Landscapes to this upcoming exhibition at the Oceanside Museum of Art, scheduled for August 2027 to February 2028.</p>
     </article>
   </section>
       <section class="case-section" id="resources">
