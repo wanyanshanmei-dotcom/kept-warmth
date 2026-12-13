@@ -36,7 +36,7 @@ export const projects = [
       intro: 'In the studio, choose a place in your own photograph and leave a memory there.',
       steps: [
         'Select Add a photo. Choose how many memories will reveal the whole photograph, then select Choose photo. The starting number is 100.',
-        'Click or tap anywhere on the portrait to preview that part of the photograph. Write a memory and select Save & light. You can attach another photograph, too.',
+        'Tap a part of the portrait. Write a note, attach a photo, or do both, then select Save & light.',
         'Select a lit part again to read the memory you left there. Use Edit on the memory card to change it.',
       ],
       figure: {
@@ -84,12 +84,12 @@ export const projects = [
       steps: [
         'Open Write my story and enter your name.',
         'Enter your age at the time, rate how it feels in hindsight, and select Save entry. The title and notes are optional.',
-        'Open Your entries to review, edit, or delete saved entries. Select Listen to hear your piano beside Su Shi’s flute.',
+        'Open Your entries to review, edit, or delete saved entries. Press Play to hear your piano beside Su Shi’s flute.',
+        'Select Imagine a future to see one possible path beyond your last entry. Press Play to hear where the music goes next.',
       ],
       figure: {
         file: 'walk-guide-timeline.webp?v=story-editor',
         alt: 'The story editor shows the name, age and feeling fields alongside saved entries.',
-        caption: 'The story editor with fictional entries.',
       },
     },
     sections: [
@@ -98,18 +98,19 @@ export const projects = [
         body: [
           'When I moved to Shanghai for an internship, I missed having someone to talk to. In Walden, Thoreau put words to a wish of mine to spend time away from the city. It felt like being understood by someone I could never meet.',
           [
-            'Su Shi, a Song dynasty poet, rose to high office, was imprisoned over his writing, and was sent away to Huangzhou. There he farmed the Eastern Slope, went boating with friends, and wrote ',
-            {label: 'the Red Cliff Odes', href: 'https://digitalarchive.npm.gov.tw/Collection/Detail/882?dep=P'},
-            '. He later returned to court and was exiled again, eventually to Hainan. What stayed with me was how he kept writing, seeing friends, and making a life wherever he was sent.',
+            'I chose Su Shi because I wanted to see how someone else lived through the ups and downs of life. He was sent into exile in Huangzhou, where he kept writing, spent time with friends, and wrote about cooking pork. His name is still tied to ',
+            {label: 'Dongpo pork', href: 'https://www.fcdc.org.tw/en-us/summary-detail/-i.43'},
+            '. I think about how he kept finding things to enjoy when life was hard. Even someone we remember centuries later had bad years. His story makes me think about what it means to stay hopeful through them.',
           ],
           'What was Su Shi doing when he was my age? The project puts two lives on that same age scale and turns the curves into music. Hearing them together felt like having him along for a stretch of the way.',
+          'When I listened to the duet, the rises and falls were what made it interesting. A low point could change how the next phrase sounded. It made me wonder if the ups and downs of a life are a kind of art, too.',
         ],
       },
     ],
     methodSteps: [
       {title: 'Put two lives on the same age scale', body: 'Each event has an age and a height. The height shows how that event felt, or how the artist reads it in Su Shi’s case. Of 35 historical stories in the project, 19 shape his curve. Visitors choose their own events and heights. A smooth line connects each set of points while preserving its peaks and dips.'},
       {title: 'Read the shape as a musical phrase', body: 'The default duet has eight four-beat bars. In each age interval, the height of a curve sets the approximate pitch range, and its shape tells the melody to rise, fall, reach a peak, dip, or stay level. The notes come from C, D, E, G, and A and favor tones in the current chord. The usual rhythm is short, short, long.'},
-      {title: 'Add expression to a phrase', body: 'The score can give an event a rest, echo, or accent. A rest adds a pause, an echo repeats the opening, and an accent strengthens the first note. The recordings above compare a rest and an accent on the same event.'},
+      {title: 'Add expression to a phrase', body: 'The score can give an event a rest, echo, or accent. A rest adds a pause, an echo repeats the opening, and an accent strengthens the first note.'},
       {title: 'Play the two voices together', body: 'Piano plays the visitor’s timeline and flute plays Su Shi’s. Both follow the same ages and harmony. One leads while the other answers, and either timeline can also play on its own. When the listener continues into Su Shi’s later years, the piano leaves space once the personal timeline ends.'},
     ],
     sources: [

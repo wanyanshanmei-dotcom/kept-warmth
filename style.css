@@ -201,8 +201,6 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 .audio-example figcaption { color: inherit; margin: 0 0 8px; font-weight: 650; }
 .audio-example p { font-size: .9rem; margin-top: 5px; }
 .audio-example audio { display: block; width: 100%; }
-.phrase-comparison { margin-top: 25px; }
-.phrase-comparison > p { max-width: 60ch; margin: .45rem 0 .8rem; }
 
 
 @media (max-width: 880px) {
