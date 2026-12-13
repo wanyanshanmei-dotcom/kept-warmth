@@ -293,12 +293,10 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
 .warmth-slider[hidden] { display: none; }
 .warmth-slider:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .warmth-count { color: var(--ink); font-variant-numeric: tabular-nums; }
+.warmth-example-link { display: block; margin-top: .3rem; }
 .project-cover--albert { margin-inline: auto; max-width: 1000px; padding-inline: clamp(0px,3vw,30px); }
 .project-cover--albert img { aspect-ratio: 2; }
-.stipple-comparison { margin-top: 20px; }
-.stipple-comparison .evidence-image { aspect-ratio: 775 / 428; background: transparent; }
-.stipple-comparison figcaption, .evidence-grid--albert figcaption { color: var(--ink); }
-.stipple-comparison > p { max-width: 68ch; margin-top: 11px; color: var(--muted); font-size: .9375rem; }
+.evidence-grid--albert figcaption { color: var(--ink); }
 .evidence-grid--albert { margin-top: 24px; grid-template-columns: minmax(0,1.43fr) minmax(0,1fr); }
 .evidence-grid--albert .evidence-image { height: auto; aspect-ratio: 1.31; background: transparent; }
 .evidence-grid--albert figure:first-child .evidence-image { aspect-ratio: auto; }

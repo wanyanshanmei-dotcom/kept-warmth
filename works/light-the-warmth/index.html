@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Turn photos into dot portraits. Add a memory to light a dot.">
+  <meta name="description" content="Choose a place in a photograph. Leave a memory to bring that part into focus.">
   <meta name="theme-color" content="#0b0f0b">
   <title>The Warmth We Keep — Shanmei Wanyan</title>
   <link rel="icon" href="../../icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=front-dog">
-  <script src="../../site.js?v=simpler-20261208" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=voronoi">
+  <script src="../../site.js?v=voronoi" defer></script>
 
 </head>
 <body class="page-case case-light-the-warmth">
@@ -27,7 +27,7 @@
   <main id="main" class="shell case-layout case-layout--has-links">
     <header class="case-header">
       <h1>The Warmth We Keep</h1>
-      <p class="project-summary">Turn photos into dot portraits. Add a memory to light a dot.</p>
+      <p class="project-summary">Choose a place in a photograph. Leave a memory to bring that part into focus.</p>
     </header>
     <nav class="case-links" aria-label="The Warmth We Keep links">
       <ul class="bare"><li><a href="https://wanyanshanmei-dotcom.github.io/light-the-warmth/studio.html">Try The Warmth We Keep</a></li></ul>
@@ -35,43 +35,38 @@
     <article class="case-content">
       <figure class="project-cover project-cover--warmth" id="example">
     <div class="warmth-portrait" id="warmth-portrait">
-      <img class="warmth-poster" src="../../assets/warmth-front-dog.webp" alt="A stippled portrait of my family dog, lit on the left." width="1600" height="1600" decoding="async" fetchpriority="high">
-      <canvas class="warmth-canvas" width="1600" height="1600" role="img" aria-label="A stippled portrait of my family dog, lighting up from left to right." data-source="../../assets/warmth/family-dog-points.json?v=front-dog" hidden></canvas>
+      <img class="warmth-poster" src="../../assets/warmth-seaside-voronoi.webp" alt="A childhood photograph by the sea with several parts in focus and the rest softened." width="800" height="600" decoding="async" fetchpriority="high">
+      <canvas class="warmth-canvas" width="800" height="600" role="img" aria-label="A seaside childhood photograph coming into focus, one region at a time." data-photo="../../assets/warmth/seaside-childhood.webp" data-order="../../assets/warmth/seaside-order.json" hidden></canvas>
     </div>
     <figcaption class="warmth-portrait-caption">
-      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="6833" step="1" value="2050"
-        aria-label="Light the photograph from left to right"
-        aria-controls="warmth-portrait" aria-valuetext="2,050 memories lit" hidden>
-      <output class="warmth-count" for="warmth-slider" aria-live="off">2,050 memories lit</output>
+      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="100" step="1" value="50"
+        aria-label="Number of regions lit"
+        aria-controls="warmth-portrait" aria-valuetext="50 of 100 regions lit" hidden>
+      <output class="warmth-count" for="warmth-slider" aria-live="off">50 of 100 regions lit</output>
+      <a class="warmth-example-link" href="https://wanyanshanmei-dotcom.github.io/light-the-warmth/example.html">Open the full example</a>
     </figcaption>
   </figure>
       <section class="case-section project-guide" id="how-to">
     <h2>How to try it</h2>
-    <p>Move the slider to see the dog portrait light up from left to right. In the studio, choosing a photograph brings up its original, its portrait, and its memories together.</p>
-    <ol><li>Open the studio and select Add a photo.</li><li>Choose a photograph, then select Add a memory. Write a note, attach a photo, or do both, then select Light the next dot.</li><li>Choose another photograph to see its portrait and memories. Select an existing light to find its entry.</li></ol>
-    <figure><img class="evidence-image" src="../../assets/warmth-guide-workspace.webp" alt="Original photographs at left, a dot portrait of the selected dog photo in the middle, and its memories at right." loading="lazy" decoding="async"><figcaption>The original photograph, its portrait, and two example memories in the studio.</figcaption></figure>
+    <p>Move the slider to see the seaside photograph come into focus. In the studio, you choose where to begin and what to remember there.</p>
+    <ol><li>Select Add a photo. Choose how many memories will reveal the whole photograph, then select Choose photo. The starting number is 100.</li><li>Click or tap anywhere on the portrait to preview that part of the photograph. Write a memory and select Save &amp; light. You can attach another photograph, too.</li><li>Select a lit part again to read the memory you left there. Use Edit on the memory card to change it.</li></ol>
+    <figure><img class="evidence-image" src="../../assets/warmth-voronoi-studio.webp" alt="The studio with the original seaside photograph, its softened portrait, and the Add a memory dialog." loading="lazy" decoding="async"><figcaption>The portrait previews the selected region while you write a memory.</figcaption></figure>
   </section>
-      <section class="case-section" id="purpose"><h2>How it began</h2><p>One difficult moment with someone close can crowd out all the small ways they’ve cared for you. A photo of my family dog had a way of bringing those memories back. The portrait gives them somewhere to stay, one dot at a time.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p>In Adrian Secord’s weighted Voronoi stippling, each dot moves toward the weighted center of the pixels closest to it. StippleGen uses this approach to distribute dots and varies their size. The comparison below shows how giving more dots to the subject changes what stands out.</p><div class="stipple-comparison">
-    <div class="evidence-grid">
-      <figure><img class="evidence-image" src="../../assets/dog-stipplegen.webp" alt="A gray stippled rendering of the dog and background using StippleGen." loading="lazy" decoding="async"><figcaption>StippleGen 2.31</figcaption></figure>
-      <figure><img class="evidence-image" src="../../assets/dog-warmth-benchmark.webp" alt="A stippled rendering of the same dog with fewer background marks." loading="lazy" decoding="async"><figcaption>The Warmth We Keep · earlier browser study</figcaption></figure>
-    </div>
-    <p>In this earlier comparison, both renderings use the same 640 × 354 pixel crop of a side-profile photograph and 7,811 dots. StippleGen ran for 10 refinement passes. With foreground weighting, the studio places more dots on the dog. Dot size, color, and refinement settings vary between the tools.</p>
-  </div></section><section class="case-section" id="method">
+      <section class="case-section" id="purpose"><h2>How it began</h2><p>One difficult moment with someone close can crowd out all the small ways they’ve cared for you. A photo of my family dog had a way of bringing those memories back. I wanted those small moments to have somewhere to stay. Here, writing one down brings a little more of the photograph into focus.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p>George Legrady’s Visegrád-Voronoi rearranges seven family photographs into a series of prints. PicMemory lets family members attach a story to a detail in a photograph. In my piece, a detail is both a place to leave a memory and the part of the image that comes back into focus when you save it.</p></section><section class="case-section" id="method">
     <h2>Method</h2>
-    <p>I made this portrait of my family dog with the same browser studio you can use for your own photos. This page loads the saved dot layout so you can start lighting it right away. Your own photos stay on your device.</p>
+    <p>The childhood photograph above uses the same rule as the studio. The number you choose determines how many pieces the photograph has, and each piece can hold one memory. The browser keeps your photographs and entries together on your device.</p>
 
     <ol class="method-list"><li>
-      <h3>Read the photo as a map of detail</h3>
-      <p>The browser works with an image up to 960 pixels wide or tall. The studio gives more weight to shadows, local contrast, and features such as eyes when they are detected. Subject focus is on by default, so the foreground gets a bigger share of the dots.</p>
+      <h3>Place one seed for each memory</h3>
+      <p>The browser scales the photograph to at most 800 pixels along its longest side. It lays out one hidden point, or seed, for each region you choose. The seeds sit in rows with small, repeatable offsets. The photograph starts under an even haze.</p>
 
     </li><li>
-      <h3>Give each dot a patch of the picture</h3>
-      <p>The Python sampler, running through Pyodide, places more dots where the density is higher and leaves some space between neighbors. d3-delaunay finds the closest dot for each sampled pixel. The sampler moves each dot toward the weighted center of its region over four passes, following Adrian Secord’s weighted Voronoi approach.</p>
+      <h3>Give every pixel to its nearest seed</h3>
+      <p>Imagine two seeds in a photograph. The boundary falls where both are equally far away. Add more seeds and each gets its own set of nearest pixels. These sets form a Voronoi diagram. The code finds the nearest seed for every pixel by working across rows and then down columns.</p><p>Select How it divides in the studio to see the seeds and boundaries. Pick a place in the photograph, guess which seed is closest, and then tap to see which region appears.</p>
 
     </li><li>
-      <h3>Keep each memory in its place</h3>
-      <p>Each memory lights the next available dot from left to right. Dots with exactly the same horizontal coordinate light from top to bottom. Each photograph and its entries stay together in the browser using IndexedDB. Reprocessing the portrait keeps existing memories in place.</p>
+      <h3>Bring the selected region into focus</h3>
+      <p>The studio uses the pixel under your tap to find the region, then shows the photograph’s own colors and details there. A Gaussian blur on the reveal mask softens the transition into the surrounding haze. Save &amp; light keeps the region lit and stores your text in IndexedDB. Select the same region later to find that entry.</p>
 
     </li></ol>
   </section>
@@ -80,7 +75,7 @@
 
       <section class="case-section" id="resources">
     <h2>References and resources</h2>
-    <div id="references"><ul class="bare source-list"><li><a href="https://www.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Secord.pdf">Weighted Voronoi Stippling</a><span>Adrian Secord’s algorithmic precedent.</span></li><li><a href="https://wiki.evilmadscientist.com/StippleGen">StippleGen</a><span>Evil Mad Scientist Laboratories’ open-source implementation and visual controls.</span></li><li><a href="https://github.com/d3/d3-delaunay">d3-delaunay</a><span>Nearest-dot queries for the weighted Voronoi sampler.</span></li><li><a href="https://pyodide.org/">Pyodide</a><span>Runs the Python sampler in the browser.</span></li><li><a href="https://github.com/wanyanshanmei-dotcom/light-the-warmth/blob/main/models/ATTRIBUTION.md">Model and runtime credits</a><span>Foreground and facial landmark models and their browser runtimes.</span></li></ul></div>
+    <div id="references"><ul class="bare source-list"><li><a href="https://www.mat.ucsb.edu/~g.legrady/glWeb/Projects/vv/VisegradVoronoi.pdf#page=2">Visegrád-Voronoi</a><span>George Legrady’s prints from seven family photographs.</span></li><li><a href="https://iagentntu.github.io/people/pdf/Lee_CHI16.pdf#page=2">PicMemory</a><span>Hung-Chi Lee and Jane Yung-jen Hsu’s CHI 2016 demonstration of family stories attached to photographs.</span></li><li><a href="https://github.com/wanyanshanmei-dotcom/light-the-warmth">Studio and source code</a><span>JavaScript for the Voronoi regions, the soft reveal, and the local journal.</span></li><li><a href="https://wanyanshanmei-dotcom.github.io/the-warmth-we-keep-dot-portrait/">Earlier dot-portrait edition</a><span>The archived stippled portrait and its original studio.</span></li></ul></div>
   </section>
       <nav class="project-next" aria-label="More projects"><a href="../index.html">All works</a><a href="../a-walk-across-time/index.html">A Walk Across Time</a></nav>
     </article>

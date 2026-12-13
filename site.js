@@ -94,13 +94,41 @@ if (background && backgroundToggle) {
 
 const warmthCanvas = document.querySelector('.warmth-canvas');
 if (warmthCanvas) {
-  const slider = document.querySelector('.warmth-slider');
-  const output = document.querySelector('.warmth-count');
-  import('./assets/warmth/lighting.js?v=simpler-20261208').then(({ mountLightingPreview }) =>
-    mountLightingPreview({ canvas: warmthCanvas, slider, output, source: new URL(warmthCanvas.dataset.source, document.baseURI) }),
-  ).then(() => {
+  async function mountWarmthPreview() {
+    const slider = document.querySelector('.warmth-slider');
+    const output = document.querySelector('.warmth-count');
+    const photo = new Image();
+    photo.src = warmthCanvas.dataset.photo;
+
+    const [orderResponse] = await Promise.all([
+      fetch(warmthCanvas.dataset.order),
+      import('./assets/warmth/voronoi-portrait.js'),
+      photo.decode(),
+    ]);
+    if (!orderResponse.ok) throw new Error('The region order could not be loaded.');
+    const order = await orderResponse.json();
+    const count = Number(slider.max);
+    const { create, draw } = window.WarmthVoronoi;
+    const portrait = create(photo, count);
+
+    let frame = null;
+    function render() {
+      frame = null;
+      const visible = slider.valueAsNumber;
+      const label = visible + ' of ' + count + ' regions lit';
+      draw(warmthCanvas, portrait, order.slice(0, visible));
+      output.value = label;
+      slider.setAttribute('aria-valuetext', label);
+    }
+
+    render();
     document.querySelector('.warmth-poster').hidden = true;
     warmthCanvas.hidden = false;
     slider.hidden = false;
-  }).catch(error => console.warn('The interactive preview is unavailable.', error));
+    slider.addEventListener('input', () => {
+      if (frame === null) frame = requestAnimationFrame(render);
+    });
+  }
+
+  mountWarmthPreview().catch(error => console.warn('The interactive preview is unavailable.', error));
 }
