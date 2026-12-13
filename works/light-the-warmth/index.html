@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=voronoi">
-  <script src="../../site.js?v=voronoi" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=voronoi-tap">
+  <script src="../../site.js?v=voronoi-tap" defer></script>
 
 </head>
 <body class="page-case case-light-the-warmth">
@@ -34,21 +34,24 @@
     </nav>
     <article class="case-content">
       <figure class="project-cover project-cover--warmth" id="example">
-    <div class="warmth-portrait" id="warmth-portrait">
+    <div class="warmth-portrait">
       <img class="warmth-poster" src="../../assets/warmth-seaside-voronoi.webp" alt="A childhood photograph by the sea with several parts in focus and the rest softened." width="800" height="600" decoding="async" fetchpriority="high">
-      <canvas class="warmth-canvas" width="800" height="600" role="img" aria-label="A seaside childhood photograph coming into focus, one region at a time." data-photo="../../assets/warmth/seaside-childhood.webp" data-order="../../assets/warmth/seaside-order.json" hidden></canvas>
+      <canvas id="warmth-canvas" class="warmth-canvas" width="800" height="600" tabindex="0" aria-label="Interactive photograph by the sea" aria-describedby="warmth-keyboard" data-photo="../../assets/warmth/seaside-childhood.webp" data-order="../../assets/warmth/seaside-order.json" data-regions="100" data-initially-lit="50" hidden></canvas>
+      <span class="warmth-cursor" aria-hidden="true" hidden></span>
+      <span class="warmth-keyboard" id="warmth-keyboard">Use the arrow keys to move. Press Enter or Space to bring the selected area into focus.</span>
     </div>
     <figcaption class="warmth-portrait-caption">
-      <input id="warmth-slider" class="warmth-slider" type="range" min="0" max="100" step="1" value="50"
-        aria-label="Number of regions lit"
-        aria-controls="warmth-portrait" aria-valuetext="50 of 100 regions lit" hidden>
-      <output class="warmth-count" for="warmth-slider" aria-live="off">50 of 100 regions lit</output>
-      <a class="warmth-example-link" href="https://wanyanshanmei-dotcom.github.io/light-the-warmth/example.html">Open the full example</a>
+      <p class="warmth-instructions" hidden>Tap the photograph to bring more of it into focus.</p>
+      <div class="warmth-portrait-tools">
+        <output class="warmth-count" for="warmth-canvas" aria-live="polite">50 / 100 areas lit</output>
+        <button class="warmth-reset" type="button" aria-controls="warmth-canvas" hidden>Reset</button>
+      </div>
+      <a class="warmth-example-link" href="https://wanyanshanmei-dotcom.github.io/light-the-warmth/#example">Open the full example</a>
     </figcaption>
   </figure>
       <section class="case-section project-guide" id="how-to">
     <h2>How to try it</h2>
-    <p>Move the slider to see the seaside photograph come into focus. In the studio, you choose where to begin and what to remember there.</p>
+    <p>In the studio, choose a place in your own photograph and leave a memory there.</p>
     <ol><li>Select Add a photo. Choose how many memories will reveal the whole photograph, then select Choose photo. The starting number is 100.</li><li>Click or tap anywhere on the portrait to preview that part of the photograph. Write a memory and select Save &amp; light. You can attach another photograph, too.</li><li>Select a lit part again to read the memory you left there. Use Edit on the memory card to change it.</li></ol>
     <figure><img class="evidence-image" src="../../assets/warmth-voronoi-studio.webp" alt="The studio with the original seaside photograph, its softened portrait, and the Add a memory dialog." loading="lazy" decoding="async"><figcaption>The portrait previews the selected region while you write a memory.</figcaption></figure>
   </section>

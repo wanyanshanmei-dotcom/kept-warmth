@@ -30,7 +30,7 @@ export const projects = [
       {label: 'Try The Warmth We Keep', href: 'https://wanyanshanmei-dotcom.github.io/light-the-warmth/studio.html'},
     ],
     guide: {
-      intro: 'Move the slider to see the seaside photograph come into focus. In the studio, you choose where to begin and what to remember there.',
+      intro: 'In the studio, choose a place in your own photograph and leave a memory there.',
       steps: [
         'Select Add a photo. Choose how many memories will reveal the whole photograph, then select Choose photo. The starting number is 100.',
         'Click or tap anywhere on the portrait to preview that part of the photograph. Write a memory and select Save & light. You can attach another photograph, too.',
