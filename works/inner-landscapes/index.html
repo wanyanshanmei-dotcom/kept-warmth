@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../site.js" defer></script>
+  <link rel="stylesheet" href="./method.css">
+  <script src="./method.js" defer></script>
 
 </head>
 <body class="page-case case-inner-landscapes">
@@ -58,31 +60,218 @@
     </section>
 
       <section class="case-section" id="purpose"><h2>How it began</h2><p>Inner Landscapes began as a way to learn how a neural network works by making it paint. The experiment starts with a painting and a song. If a brush returns to the same spot after the music changes, what color should it leave? The network’s answer becomes a mark on the canvas.</p><p>The brush could leave a few soft marks during a quiet passage, then bunch up and turn sharply when the music grew tense. The five films explore how those changes in movement and color can express a feeling.</p></section><section class="case-section" id="precedent"><h2>Related work</h2><p><a href="https://kayoyin.github.io/blog/post/neuromv/">NeuroMV</a> by Kevin Chen, Maya Shen, Kayo Yin, and Kenneth Zheng queries a neural network at individual image positions to generate each frame. Inner Landscapes adapts that idea to color strokes on an accumulating canvas. Earlier marks remain visible, carrying traces of past moments in the music.</p></section>
-      <section class="case-section" id="method">
-    <h2>Method</h2>
-
-    <div class="workflow">
+      <section id="method" lang="en" aria-labelledby="inner-method-preview-title">
+  <h2 id="inner-method-preview-title">Method</h2>
+  <div class="method-overview">
       <h3>Workflow</h3>
-      <ol class="bare"><li>Image and music</li><li>Predict colors</li><li>Build brushstrokes</li><li>Finish the film</li></ol>
+      <ol class="overview-steps">
+        <li><strong>Reference image + music</strong>. Turn the image and music into numbers the computer can use.</li>
+        <li><strong>Neural network</strong>. Predict a color from the brush position and the music at that moment.</li>
+        <li><strong>Random walk</strong>. Decide where each brush moves next.</li>
+        <li><strong>Painted frames</strong>. Use the network’s color and the random walk’s direction to paint each stroke. Save each frame.</li>
+        <li><strong>Film with music</strong>. Combine the painted frames with the music.</li>
+      </ol>
+      <figure class="overview-figure" aria-label="From a reference image and music to a finished film">
+        <div class="overview-flow">
+          <div class="overview-stage">
+            <div class="stage-evidence source-evidence">
+              <img class="art-thumb" src="./method-media/reference-painting.webp" alt="Claude Monet’s Cliff Walk at Pourville, the reference painting for Calm">
+              <span class="waveform" aria-hidden="true"><i style="--height:77%"></i><i style="--height:100%"></i><i style="--height:91%"></i><i style="--height:77%"></i><i style="--height:80%"></i><i style="--height:82%"></i><i style="--height:90%"></i><i style="--height:76%"></i><i style="--height:74%"></i><i style="--height:80%"></i><i style="--height:68%"></i><i style="--height:81%"></i><i style="--height:73%"></i><i style="--height:68%"></i><i style="--height:76%"></i><i style="--height:56%"></i><i style="--height:61%"></i><i style="--height:77%"></i><i style="--height:65%"></i><i style="--height:60%"></i><i style="--height:52%"></i><i style="--height:83%"></i><i style="--height:80%"></i><i style="--height:65%"></i><i style="--height:75%"></i><i style="--height:72%"></i><i style="--height:65%"></i><i style="--height:84%"></i><i style="--height:82%"></i><i style="--height:64%"></i></span>
+            </div>
+            <p>1. Reference image + music</p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="overview-stage book-diagrams">
+            <div class="book-tool">
+              <div class="stage-evidence"><img class="network-lines" src="./method-media/neural-network.webp" alt="Three connected layers of nodes from the book’s neural network diagram"></div>
+              <p>2. Neural network</p>
+            </div>
+            <div class="book-tool">
+              <div class="stage-evidence"><img class="walk-lines" src="./method-media/random-walk.webp" alt="A winding path with three marked steps from the book’s random walk diagram"></div>
+              <p>3. Random walk</p>
+            </div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="overview-stage">
+            <div class="stage-evidence frame-evidence">
+              <img src="./method-media/calm-frame-1.webp" width="176" height="176" alt="First frame of Calm with sparse strokes and visible dark canvas">
+              <img src="./method-media/calm-frame-3.webp" width="176" height="176" alt="The canvas mostly covered, with gaps between the strokes">
+              <img src="./method-media/calm-frame-1108.webp" width="176" height="176" alt="A fully painted frame from the end of Calm">
+            </div>
+            <p>4. Painted frames</p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="overview-stage">
+            <div class="stage-evidence">
+              <img class="film-thumb" src="./method-media/calm-frame-1108.webp" width="160" height="160" alt="Still from the finished Calm film, Where the Cliffs Breathe">
+            </div>
+            <p>5. Film with music</p>
+          </div>
+        </div>
+      </figure>
+      <p class="overview-transition">The following sections explain how each step works.</p>
+  </div>
+  <section class="prepare-inputs" aria-labelledby="prepare-input-title">
+    <h3 id="prepare-input-title">1. Reference image + music</h3>
+    <p class="prepare-lead">We turn the image and music into numbers the computer can use. We read each pixel’s position and color, and measure how strong low and high sounds are over time.</p>
+    <div class="input-examples">
+      <div class="input-example">
+        <h4>Reference image</h4>
+        <p>An image is a grid of tiny squares called <strong>pixels</strong>. Each pixel has a position and a color made by mixing red, green, and blue.</p>
+        <figure class="input-figure">
+          <div class="pixel-example">
+            <div class="pixel-reference">
+              <img src="./method-media/prepared-reference.webp" width="360" height="360" alt="Prepared reference for Calm, based on Monet’s Cliff Walk at Pourville">
+              <span class="pixel-marker" aria-hidden="true" style="--patch-x:40.8203%;--patch-y:58.2031%"></span>
+            </div>
+            <span class="pixel-connector" data-pixel-edge="top" aria-hidden="true"></span>
+            <span class="pixel-connector" data-pixel-edge="bottom" aria-hidden="true"></span>
+            <span class="pixel-magnified">
+              <img src="./method-media/pixel-patch.png" width="6" height="6" alt="A magnified patch of 36 actual pixels from the marked area of Calm">
+            </span>
+          </div>
+        </figure>
+      </div>
+      <div class="input-example">
+        <h4>Music</h4>
+        <p>A <strong>Mel spectrogram</strong> maps low and high sounds over time. Brighter colors show stronger sound in that range.</p>
+        <figure class="input-figure">
+          <div class="sound-example">
+            <div class="sound-map">
+              <span class="sound-axis" aria-hidden="true"><span>High sounds</span><span>Low sounds</span></span>
+              <div class="sound-plot">
+                <img src="./method-media/mel-spectrogram.webp" width="720" height="256" alt="Mel spectrogram of the first six seconds of Calm. Time runs left to right, with lower sounds at the bottom and higher sounds at the top.">
+              </div>
+              <div class="sound-time" aria-hidden="true"><span>0 s</span><span>3 s</span><span>6 s</span></div>
+            </div>
+          </div>
+        </figure>
+      </div>
     </div>
-    <ol class="method-list"><li>
-      <h3>Learn a color rule from the image and music</h3>
-      <p>A Mel spectrogram turns each moment of the soundtrack into a set of numbers describing how much energy is in different frequency bands. The network uses a position in the image and the sound features for that moment as inputs. It predicts one color, expressed as red, green, and blue values. During training it compares that prediction with the color at the corresponding spot in the reference and adjusts when the colors differ.</p><p>The sound gives the network a way to respond as the music changes. The position is encoded at several scales so the network can learn broad shapes and smaller details. Training puts extra weight on edges to keep recognizable forms as the brushwork becomes more abstract.</p>
-      <figure><img class="evidence-image" src="../../assets/inner-method-color-clean.webp" alt="An image position and the current music enter a neural network. Its predicted RGB color is compared with the target color from the image." loading="lazy" decoding="async"></figure>
-    </li><li>
-      <h3>Let the image breathe with the music</h3>
-      <p>The same painting is prepared at three scales, from wide to middle to close. A smoothed measure of energy in the music determines which scale guides a stretch of drawing, with a short hold so the view has time to settle. As the music changes, new marks can bring out a close detail or pull attention back to the whole scene. This creates the feeling of zooming in and out as the music breathes.</p>
-      <figure><img class="evidence-image" src="../../assets/inner-method-scales-clean.webp" alt="Wide, middle, and closer crops of the same coastal painting." loading="lazy" decoding="async"></figure>
-    </li><li>
-      <h3>Draw with wandering brushes</h3>
-      <p>Each virtual brush follows a random walk. It takes a step, turns by a random amount, and takes another step. It uses the color learned by the network to paint each short line. The sound also controls how far the brush travels, how much it turns, and how wide or translucent the mark is. New marks build on one canvas, so a bright passage can still be visible as the music settles.</p>
-      <figure><img class="evidence-image" src="../../assets/inner-method-walk-clean.webp" alt="The brush turns, moves forward, asks the network for a color, and paints a stroke." loading="lazy" decoding="async"></figure>
-    </li><li>
-      <h3>Tune the movement and palette for each emotion</h3>
-      <p>Each film has its own settings for stroke length, turning, width, and opacity. Calm uses gentler turns and a cooler tint. Anxiety uses sharper turns and narrower, warmer marks. These choices let music with a different character produce a different kind of movement, from a quiet drift to a restless trail.</p><p>Color filters shape the palette at more than one stage. The reference images receive saturation and contrast adjustments before training. For Loneliness, the completed frames are color-matched toward the original painting to retain its muted sea palette. The accumulating frames are then combined with the selected soundtrack to make the film.</p>
-
-    </li></ol>
   </section>
+  <section class="learn-color" aria-labelledby="learn-color-title">
+    <h3 id="learn-color-title">2. Neural network</h3>
+    <p>A <strong>neural network</strong> is a program that learns from examples. To predict a color, ours takes a pixel’s position and one column from the <strong>Mel spectrogram</strong> in Step 1. That column represents the music at that moment, so the same spot can get a different color as the music changes.</p>
+    <p>During training, we compare that prediction with the color at the same spot in the <strong>target image</strong>, a view of the reference image from Step 1. We adjust the network to bring the two colors closer.</p>
+    <figure class="color-figure" aria-label="The position x 190, y 216 and the Mel spectrogram column at three seconds enter the neural network. During training, we compare its predicted color with the color at the same position in the target image.">
+      <div class="color-flow">
+        <div class="color-inputs">
+          <div class="color-input">
+            <span class="color-position-grid" aria-hidden="true"><span></span></span>
+            <span>Pixel position<br><span class="color-detail">(190, 216)</span></span>
+          </div>
+          <div class="color-input">
+            <div class="color-music-sample">
+              <img src="./method-media/mel-spectrogram.webp" width="720" height="256" alt="">
+              <span aria-hidden="true"></span>
+            </div>
+            <span>Mel spectrogram<br><span class="color-detail">Column at 3 s</span></span>
+          </div>
+        </div>
+        <span class="color-arrow color-arrow-input" aria-hidden="true"></span>
+        <div class="color-network">
+          <img src="./method-media/neural-network.webp" width="232" height="185" alt="">
+          <span>Neural network</span>
+        </div>
+        <span class="color-arrow color-arrow-result" aria-hidden="true"></span>
+        <div class="color-result">
+          <span class="color-swatch color-output" style="--sample-color: rgb(48, 171, 153)" aria-hidden="true"></span>
+          <span class="color-result-label color-output-label">Predicted<br>color</span>
+          <span class="color-comparison"><span>Compare<br>in training</span></span>
+          <span class="color-swatch color-target-value" style="--sample-color: rgb(49, 132, 183)" aria-hidden="true"></span>
+          <span class="color-result-label color-target-label">Color at<br><span class="color-detail">(190, 216)</span></span>
+          <span class="pixel-connector" data-pixel-edge="top" aria-hidden="true"></span>
+          <span class="pixel-connector" data-pixel-edge="bottom" aria-hidden="true"></span>
+          <div class="color-target-image">
+            <img src="./method-media/target-image.webp" width="512" height="512" alt="The Calm target image, a close view of Monet’s cliffside painting.">
+            <span class="pixel-marker" style="--patch-x: 37.20703125%; --patch-y: 42.28515625%" aria-hidden="true"></span>
+          </div>
+          <span class="color-result-label color-image-label">Target image</span>
+        </div>
+      </div>
+    </figure>
+  </section>
+  <section class="learn-walk" aria-labelledby="learn-walk-title">
+    <h3 id="learn-walk-title">3. Random walk</h3>
+    <p>A <strong>random walk</strong> builds a path one step at a time. A brush starts at a point, turns by a random amount from its current direction, and moves forward. It repeats from the new position.</p>
+    <ul class="walk-factors">
+      <li><strong>Mel spectrogram.</strong> The column from Step 1 measures how strong the sound is at that moment. In quieter passages, the brush takes shorter steps, tends to turn less sharply, and leaves more transparent strokes (lower opacity).</li>
+      <li><strong>Image detail.</strong> Near edges, such as where the cliff meets the sky, the brush takes shorter steps and makes thinner strokes to preserve detail. In smoother areas it can take longer steps and make broader strokes.</li>
+    </ul>
+    <p>The neural network from Step 2 supplies the color for each stroke.</p>
+    <div class="walk-comparison" aria-label="Two views of the same brush path">
+      <figure class="walk-panel">
+        <div class="walk-art walk-diagram">
+          <svg viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+            <polyline class="walk-trace walk-outline" points="122.15,85.28 157.82,84.68 191.85,95.41 223.31,112.24 255.34,127.95 283.29,150.12 310.30,173.43 331.00,202.48 344.84,214.82 355.51,214.11 365.95,211.72 376.65,211.50 385.28,217.83 389.87,227.50 388.81,238.15 383.24,247.28 381.85,257.89 377.46,267.66 373.33,277.53 363.39,281.49 353.09,284.39 342.76,287.20 334.27,293.73 329.14,303.12 320.82,309.84 310.13,310.44" />
+            <polyline class="walk-trace walk-outline" points="321.72,302.78 310.13,310.44 322.50,316.76" />
+            <polyline class="walk-trace walk-route" points="122.15,85.28 157.82,84.68 191.85,95.41 223.31,112.24 255.34,127.95 283.29,150.12 310.30,173.43 331.00,202.48 344.84,214.82 355.51,214.11 365.95,211.72 376.65,211.50 385.28,217.83 389.87,227.50 388.81,238.15 383.24,247.28 381.85,257.89 377.46,267.66 373.33,277.53 363.39,281.49 353.09,284.39 342.76,287.20 334.27,293.73 329.14,303.12 320.82,309.84 310.13,310.44" />
+            <polyline class="walk-trace" points="321.72,302.78 310.13,310.44 322.50,316.76" />
+            <circle class="walk-point " cx="191.85" cy="95.41" r="3.4" /><circle class="walk-point " cx="283.29" cy="150.12" r="3.4" /><circle class="walk-point " cx="344.84" cy="214.82" r="3.4" /><circle class="walk-point " cx="385.28" cy="217.83" r="3.4" /><circle class="walk-point " cx="377.46" cy="267.66" r="3.4" /><circle class="walk-point " cx="342.76" cy="287.20" r="3.4" />
+            <circle class="walk-point walk-origin" cx="122.15" cy="85.28" r="5.5" />
+          </svg>
+          <span class="walk-start" style="--start-x: 23.491%; --start-y: 25.083%">Start</span>
+        </div>
+        <figcaption>One brush’s path</figcaption>
+      </figure>
+      <figure class="walk-panel">
+        <div class="walk-art walk-image">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Original colors along the path on Calm’s reference image, with the path narrowing as the brush enters a more detailed area.">
+            <defs>
+              <image id="walk-reference-crop" href="./method-media/walk-reference-crop.webp" width="520" height="340" preserveAspectRatio="none" />
+              <filter id="walk-reference-monochrome" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values=".185 .626 .063 0 .015 .185 .626 .063 0 .015 .185 .626 .063 0 .015 0 0 0 1 0" />
+              </filter>
+              <mask id="walk-reference-trail" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="340">
+                <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                <polyline class="walk-width-segment" points="122.15,85.28 157.82,84.68 191.85,95.41 223.31,112.24 255.34,127.95 283.29,150.12 310.30,173.43 331.00,202.48" stroke-width="28" />
+                <polyline class="walk-width-segment" points="331.00,202.48 344.84,214.82" stroke-width="15" />
+                <polyline class="walk-width-segment" points="344.84,214.82 355.51,214.11 365.95,211.72 376.65,211.50 385.28,217.83 389.87,227.50 388.81,238.15 383.24,247.28 381.85,257.89 377.46,267.66 373.33,277.53 363.39,281.49 353.09,284.39 342.76,287.20 334.27,293.73 329.14,303.12 320.82,309.84 310.13,310.44" stroke-width="9" />
+                </g>
+              </mask>
+            </defs>
+            <use href="#walk-reference-crop" filter="url(#walk-reference-monochrome)" />
+            <use href="#walk-reference-crop" mask="url(#walk-reference-trail)" />
+          </svg>
+        </div>
+        <figcaption>Reference colors along the same path</figcaption>
+      </figure>
+    </div>
+    <p class="walk-note">One frame from the <em>Calm</em> replay. The sound stays the same along this path, so the change in width comes from the image.</p>
+  </section>
+  <section class="method-closing" aria-labelledby="painted-frames-title">
+    <h3 id="painted-frames-title">4. Painted frames</h3>
+    <p>We start with a blank canvas. Each move becomes a stroke along the path from Step 3, using the color from Step 2. After the brushes finish their moves for that moment, we save the whole canvas as one still image, called a <strong>frame</strong>. The next frame keeps building on the same canvas.</p>
+    <div class="method-frame-strip" aria-label="Three painted frames from Calm in time order">
+      <figure>
+        <img src="./method-media/calm-frame-1.webp" width="180" height="180" alt="Early strokes on a mostly blank canvas">
+        <figcaption>Frame 1 <span>0.00 s</span></figcaption>
+      </figure>
+      <figure>
+        <img src="./method-media/calm-frame-3.webp" width="180" height="180" alt="More strokes covering much of the same canvas">
+        <figcaption>Frame 3 <span>0.07 s</span></figcaption>
+      </figure>
+      <figure>
+        <img src="./method-media/calm-frame-1108.webp" width="180" height="180" alt="The accumulated strokes near the end of the film">
+        <figcaption>Frame 1,108 <span>36.90 s</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="method-closing" aria-labelledby="film-with-music-title">
+    <h3 id="film-with-music-title">5. Film with music</h3>
+    <div class="method-film-layout">
+      <div class="method-film-copy">
+        <p>Play the saved frames in order at <strong>30 frames per second</strong> and add the music.</p>
+      </div>
+      <figure class="method-film-example">
+        <video controls playsinline preload="metadata" width="160" height="160" poster="./method-media/calm-frame-1108.webp" aria-label="Opening excerpt from Calm with its original music">
+          <source type="video/mp4" src="./method-media/calm-opening.mp4">
+        </video>
+        <figcaption><em>Calm</em> · Opening excerpt</figcaption>
+      </figure>
+    </div>
+  </section>
+</section>
       <section class="case-section" id="teaching">
     <h2>Teaching</h2>
     <p>The teaching materials were developed through Math+Code+Art at the <a href="https://www.math.ucla.edu/aivc/">UCLA Artificial Intelligence &amp; Visual Computing Lab</a>. The <a href="https://math-code-art.github.io/book/inner-landscapes/">Inner Landscapes chapter</a> brings together the visualizer and random-walk painter. With the open <a href="https://github.com/math-code-art/tutorials">teaching notebooks</a>, readers can follow the <a href="https://math-code-art.github.io/tutorials/neural-music-visualizer/">Neural Music Visualizer</a> and random-walk tutorials, change an image or a sound feature, and see what changes on the canvas.</p>
