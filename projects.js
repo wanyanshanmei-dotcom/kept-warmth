@@ -3,22 +3,29 @@ export const projects = [
     id: 'albert-flower',
     title: 'Albert Flower',
     summary: 'A dorm lounge installation that invited neighbors to leave a note and receive a handwritten reply.',
-    links: [
-      {label: 'Original invitation', href: '../../assets/albert-letter-clean.webp'},
-    ],
+    links: [],
     sections: [
       {
         heading: 'How it began',
         body: [
-          'During finals in my first year, people in my residence hall left encouraging notes for students they barely knew. I’d been feeling alone, and it stayed with me that someone would take the time to write to a stranger. Putting Albert in the lounge was a way to pass that kindness on.',
+          'Can a stranger bring a little warmth into your life? I started thinking about that during finals in my first year. I saw the notes students in my residence hall were leaving before exams. I wanted to offer someone that same kindness.',
+          'I wondered what might help a stranger feel comfortable opening up to me. Sometimes it feels easier to say hello to a dog or a cat than to the stranger standing beside it. That gave me the idea to put a pot of daffodils in our lounge. I named it Albert and invited my neighbors to write to it.',
         ],
       },
       {
         id: 'exchange',
         heading: 'How the exchange worked',
         body: [
-          'A pot of daffodils named Albert sat beside a handwritten invitation, candy in a paper lantern, and two boxes. The invitation asked for a small, happy moment from the day. Writers put their notes in one box and came back to the other for replies I wrote by hand.',
-          'Some people told Albert what was worrying them. They could leave their name off and still come back for a reply. One person left a room number. We never met in person, and the letters were enough.',
+          'Beside Albert, I left two boxes, candy in a paper lantern, and a handwritten invitation. It asked neighbors to share one small thing that had made them happy that day. They left their notes in the first box. I read each one, wrote back by hand as Albert, and left the reply in the second box for them to pick up.',
+        ],
+      },
+      {
+        id: 'reflection',
+        heading: 'What I noticed',
+        body: [
+          'I’d asked my neighbors to tell Albert about one small thing that had made them happy that day. I was surprised when some wrote about their worries. It can be hard to tell even a close friend what’s troubling you. What made it easier to tell a flower?',
+          'I never told the writers who I was. They knew me only as Albert, and they could leave their own notes unsigned. Someone could tell me about a hard day, and if we passed each other in the hall, I might have no idea they’d written to me. I think that little bit of distance helped people let their guard down.',
+          'I’d hoped to offer my neighbors a little warmth. When someone trusted Albert with a worry, I felt some of that warmth come back to me.',
         ],
       },
     ],
